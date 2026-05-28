@@ -1,0 +1,246 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<!-- Top App Bar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container-margin py-xs bg-glass-overlay/80 backdrop-blur-2xl dark:bg-on-background/80 shadow-sm border-b border-border-subtle/50">
+    <div class="flex items-center gap-xs">
+        <a class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container-low transition-colors text-on-surface" href="/">
+            <span class="material-symbols-outlined text-primary">arrow_back</span>
+        </a>
+        <h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-primary-fixed-dim">Cart & Checkout</h1>
+    </div>
+    <div class="flex items-center">
+        <div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center overflow-hidden border border-outline-variant">
+            <img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWRHOvPkaRVbPfVsfVqeHiiFzuB5uwqZNGs2uCDWi3VWMdWp_2cc97M39Oa7p2QhinyVUESgot-zA-xT958OxN_FoOYdTtnNClnCF5qqpSH3tAlaqY9fgO5WktbV4Cq7VxPzY_nPwASJZzrA3Ke-oHpwUXQyVl-HHVFLoafxridxyWixMrm9xUlUiWwDpJwXFGW3YXHKR96I3PyEEK4x3n5YSXUraYCQ3cVKyZYFOxzdMKRBDs0GBnTP_RkhzD7O5h8EUTeN61IgpW"/>
+        </div>
+    </div>
+</header>
+
+<main class="pt-[72px] pb-[200px] px-container-margin space-y-lg max-w-[800px] mx-auto">
+    <!-- Delivery Address Card -->
+    <section>
+        <h2 class="font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider mb-sm">Delivery Address</h2>
+        <div class="bg-card-bg rounded-xl p-md shadow-[0px_4px_20px_rgba(0,0,0,0.04)] flex items-start gap-md border border-border-subtle">
+            <div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">home</span>
+            </div>
+            <div class="flex-1">
+                <p class="font-label-bold text-body-lg text-on-surface">Delivery to Home</p>
+                <p class="font-body-md text-body-md text-text-muted mt-base" id="user-address">HSR Layout, Sector 6, Bangalore</p>
+            </div>
+            <button class="text-primary font-label-bold text-label-bold">MOCK</button>
+        </div>
+    </section>
+
+    <!-- Cart Items List Container -->
+    <section class="space-y-sm">
+        <h2 class="font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider mb-sm" id="cart-header">Items in Cart (0)</h2>
+        <div class="flex flex-col gap-sm" id="cart-items-container">
+            <!-- Dynamic items rendered by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Payment Method -->
+    <section>
+        <h2 class="font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider mb-sm">Payment Method</h2>
+        <div class="space-y-sm">
+            <!-- Cash on Delivery Option -->
+            <label class="block relative cursor-pointer">
+                <input checked class="peer absolute opacity-0" name="payment" type="radio" value="COD"/>
+                <div class="flex items-center justify-between p-md bg-card-bg border border-border-subtle rounded-xl peer-checked:border-primary peer-checked:bg-primary/5 transition-all shadow-[0px_4px_20px_rgba(0,0,0,0.04)]">
+                    <div class="flex items-center gap-md">
+                        <span class="material-symbols-outlined text-primary">payments</span>
+                        <span class="font-body-lg text-on-surface">Cash on Delivery (COD)</span>
+                    </div>
+                    <div class="w-5 h-5 border-2 border-outline rounded-full flex items-center justify-center peer-checked:border-primary">
+                        <div class="w-2.5 h-2.5 bg-primary rounded-full opacity-0 peer-checked:opacity-100"></div>
+                    </div>
+                </div>
+            </label>
+        </div>
+    </section>
+
+    <!-- Order Bill Summary -->
+    <section class="bg-card-bg rounded-xl p-md border border-border-subtle shadow-[0px_4px_20px_rgba(0,0,0,0.04)]" id="bill-summary-section">
+        <h2 class="font-label-bold text-label-bold text-on-surface mb-md">Order Bill</h2>
+        <div class="space-y-sm">
+            <div class="flex justify-between font-body-md text-on-surface-variant">
+                <span>Subtotal</span>
+                <span id="bill-subtotal">₹0</span>
+            </div>
+            <div class="flex justify-between font-body-md text-on-surface-variant">
+                <span>Delivery Fee</span>
+                <span class="text-primary font-bold">FREE</span>
+            </div>
+            <div class="flex justify-between font-body-md text-on-surface-variant pb-sm border-b border-surface-variant">
+                <span>Platform Fee</span>
+                <span>₹2</span>
+            </div>
+            <div class="flex justify-between pt-xs">
+                <span class="font-headline-lg-mobile text-on-surface">Total Bill</span>
+                <span class="font-headline-lg-mobile text-on-surface text-primary" id="bill-total">₹2</span>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Bottom Action Bar -->
+<div class="fixed bottom-0 left-0 w-full z-50 bg-glass-overlay/80 backdrop-blur-2xl px-lg py-sm pb-safe shadow-[0px_-4px_20px_rgba(0,0,0,0.04)] rounded-t-xl border-t border-border-subtle/50" id="checkout-action-bar">
+    <div class="flex items-center justify-between mb-sm max-w-[800px] mx-auto">
+        <div>
+            <p class="font-label-bold text-label-sm text-text-muted">TOTAL AMOUNT</p>
+            <p class="font-headline-lg text-on-surface text-primary" id="bar-total">₹0</p>
+        </div>
+        <div class="text-right">
+            <p class="font-label-bold text-label-sm text-primary" id="bar-shop-name">Store: None</p>
+            <p class="font-body-md text-label-sm text-text-muted">Est. Delivery: 30-45 mins</p>
+        </div>
+    </div>
+    <div class="max-w-[800px] mx-auto">
+        <button class="w-full bg-primary text-white font-headline-lg-mobile py-md rounded-full shadow-[0px_10px_30px_rgba(0,110,34,0.25)] active:scale-95 transition-all duration-200" id="place-order-btn">
+            Place Order
+        </button>
+    </div>
+</div>
+
+<script>
+    function renderCart() {
+        const cart = JSON.parse(localStorage.getItem('hamar_bazar_cart') || '[]');
+        const shopName = localStorage.getItem('hamar_bazar_shop_name') || 'None';
+        const itemsContainer = document.getElementById('cart-items-container');
+        const cartHeader = document.getElementById('cart-header');
+        const placeOrderBtn = document.getElementById('place-order-btn');
+        
+        cartHeader.textContent = `Items in Cart (${cart.length})`;
+        document.getElementById('bar-shop-name').textContent = `Store: ${shopName}`;
+        
+        if (cart.length === 0) {
+            itemsContainer.innerHTML = `
+                <div class="text-center py-xl bg-white rounded-3xl border border-border-subtle">
+                    <span class="material-symbols-outlined text-[48px] text-outline mb-md">shopping_cart</span>
+                    <p class="font-body-md text-on-surface-variant">Your cart is empty. Browse exclusive categories to add items!</p>
+                    <a href="/" class="mt-md inline-block bg-primary text-white px-md py-sm rounded-full font-label-bold text-xs">
+                        Start Shopping
+                    </a>
+                </div>
+            `;
+            document.getElementById('bill-summary-section').style.display = 'none';
+            document.getElementById('checkout-action-bar').style.display = 'none';
+            return;
+        }
+        
+        document.getElementById('bill-summary-section').style.display = 'block';
+        document.getElementById('checkout-action-bar').style.display = 'block';
+        
+        let html = '';
+        let subtotal = 0;
+        
+        cart.forEach((item, index) => {
+            const itemTotal = item.price * item.quantity;
+            subtotal += itemTotal;
+            
+            html += `
+                <div class="bg-card-bg rounded-xl p-md shadow-[0px_4px_20px_rgba(0,0,0,0.04)] border border-border-subtle flex gap-md item-card">
+                    <div class="w-16 h-16 rounded-lg bg-surface-container-low overflow-hidden shrink-0 flex items-center justify-center bg-primary/5">
+                        <span class="material-symbols-outlined text-primary text-[28px]">local_mall</span>
+                    </div>
+                    <div class="flex-1 flex flex-col justify-between">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="font-label-bold text-body-lg text-on-surface">${item.name}</h3>
+                                <p class="font-body-md text-label-sm text-text-muted">₹${item.price} each</p>
+                            </div>
+                            <span class="font-label-bold text-primary text-md">₹${itemTotal}</span>
+                        </div>
+                        <div class="flex justify-between items-end mt-sm">
+                            <span class="text-label-sm text-text-muted">Quantity</span>
+                            <div class="flex items-center gap-sm bg-surface-container-low rounded-full p-1 border border-border-subtle">
+                                <button onclick="changeQty(${index}, -1)" class="qty-btn w-7 h-7 rounded-full bg-white flex items-center justify-center text-primary shadow-sm active:scale-90 transition-transform">
+                                    <span class="material-symbols-outlined text-[18px]">remove</span>
+                                </button>
+                                <span class="font-label-bold text-body-md min-w-[12px] text-center">${item.quantity}</span>
+                                <button onclick="changeQty(${index}, 1)" class="qty-btn w-7 h-7 rounded-full bg-white flex items-center justify-center text-primary shadow-sm active:scale-90 transition-transform">
+                                    <span class="material-symbols-outlined text-[18px]">add</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+        
+        itemsContainer.innerHTML = html;
+        
+        // Calculate Totals
+        const platformFee = 2;
+        const total = subtotal + platformFee;
+        
+        document.getElementById('bill-subtotal').textContent = `₹${subtotal}`;
+        document.getElementById('bill-total').textContent = `₹${total}`;
+        document.getElementById('bar-total').textContent = `₹${total}`;
+    }
+    
+    window.changeQty = function(index, delta) {
+        let cart = JSON.parse(localStorage.getItem('hamar_bazar_cart') || '[]');
+        if (index < 0 || index >= cart.length) return;
+        
+        cart[index].quantity += delta;
+        
+        if (cart[index].quantity <= 0) {
+            cart.splice(index, 1);
+        }
+        
+        localStorage.setItem('hamar_bazar_cart', JSON.stringify(cart));
+        if (cart.length === 0) {
+            localStorage.removeItem('hamar_bazar_shop_id');
+            localStorage.removeItem('hamar_bazar_shop_name');
+        }
+        renderCart();
+    };
+    
+    document.getElementById('place-order-btn').addEventListener('click', function() {
+        const cart = JSON.parse(localStorage.getItem('hamar_bazar_cart') || '[]');
+        const shopId = localStorage.getItem('hamar_bazar_shop_id');
+        
+        if (cart.length === 0 || !shopId) return;
+        
+        this.innerHTML = '<span class="flex items-center justify-center gap-sm"><svg class="animate-spin h-6 w-6 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Placing Order...</span>';
+        this.classList.add('opacity-90');
+        this.disabled = true;
+        
+        const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        const total = subtotal + 2; // + platform fee
+        
+        fetch('/api/order/create', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                cart: cart,
+                shop_id: parseInt(shopId),
+                total_amount: total
+            })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                // Clear cart from local storage
+                localStorage.removeItem('hamar_bazar_cart');
+                localStorage.removeItem('hamar_bazar_shop_id');
+                localStorage.removeItem('hamar_bazar_shop_name');
+                
+                alert('Order Placed Successfully! Sound beep notifications are sent to the Shop Vendor.');
+                window.location.href = '/orders';
+            } else {
+                alert('Failed to place order: ' + data.message);
+                renderCart();
+            }
+        })
+        .catch(err => {
+            alert('Error creating order: ' + err);
+            renderCart();
+        });
+    });
+    
+    document.addEventListener('DOMContentLoaded', renderCart);
+</script>
+{% endblock %}

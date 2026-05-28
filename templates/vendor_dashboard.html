@@ -1,0 +1,303 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<!-- Top Header -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container-margin py-xs bg-glass-overlay/85 backdrop-blur-2xl shadow-sm border-b border-border-subtle/50">
+    <div class="flex items-center gap-xs">
+        <span class="material-symbols-outlined text-primary text-[28px]">storefront</span>
+        <div class="flex flex-col">
+            <h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">{{ shop['shop_name'] }}</h1>
+            <p class="text-label-sm font-label-sm text-text-muted">Vendor Panel • Monopolistic Partner ({{ shop['category'] }})</p>
+        </div>
+    </div>
+    <!-- Quick shop selector simulation links -->
+    <div class="flex gap-2">
+        <a href="?shop_id=1" class="text-[10px] px-2 py-1 rounded border {% if shop['id'] == 1 %} bg-primary text-white {% else %} bg-white text-text-muted {% endif %}">Kirana</a>
+        <a href="?shop_id=2" class="text-[10px] px-2 py-1 rounded border {% if shop['id'] == 2 %} bg-primary text-white {% else %} bg-white text-text-muted {% endif %}">Veggies</a>
+        <a href="?shop_id=3" class="text-[10px] px-2 py-1 rounded border {% if shop['id'] == 3 %} bg-primary text-white {% else %} bg-white text-text-muted {% endif %}">Cakes</a>
+        <a href="?shop_id=4" class="text-[10px] px-2 py-1 rounded border {% if shop['id'] == 4 %} bg-primary text-white {% else %} bg-white text-text-muted {% endif %}">Electronics</a>
+    </div>
+</header>
+
+<main class="pt-24 pb-36 px-container-margin max-w-[1000px] mx-auto space-y-lg">
+    
+    <!-- Real-time Alerts Banner (Pending Orders) -->
+    <div id="pending-alert-banner" class="hidden bg-amber-500 text-white rounded-3xl p-lg shadow-lg flex items-center justify-between animate-pulse">
+        <div class="flex items-center gap-md">
+            <span class="material-symbols-outlined text-[36px] animate-bounce">notifications_active</span>
+            <div>
+                <h2 class="text-lg font-bold">New Order Request Received!</h2>
+                <p class="text-xs opacity-90">Please accept incoming orders immediately to meet 30-min delivery timeline.</p>
+            </div>
+        </div>
+        <button onclick="playAlertSound()" class="bg-white text-amber-600 px-md py-xs rounded-full font-label-bold text-xs shadow-md">
+            Test Sound
+        </button>
+    </div>
+
+    <!-- Active Orders Management Grid -->
+    <section class="space-y-md">
+        <h2 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface flex items-center gap-sm">
+            <span class="material-symbols-outlined text-primary">pending_actions</span>
+            Active Orders Management
+        </h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-md" id="orders-list-grid">
+            {% if orders %}
+                {% for o_data in orders %}
+                {% set order = o_data['order'] %}
+                {% set items = o_data['items'] %}
+                
+                <div class="bg-white rounded-3xl p-md shadow-sm border border-border-subtle flex flex-col justify-between order-card" data-order-id="{{ order['id'] }}" data-order-status="{{ order['status'] }}">
+                    <div class="space-y-sm">
+                        <div class="flex justify-between items-center pb-xs border-b border-border-subtle/50">
+                            <div>
+                                <span class="font-bold text-sm">Order #HB-{{ order['id'] }}</span>
+                                <p class="text-[10px] text-text-muted">{{ order['created_at'] }}</p>
+                            </div>
+                            <span class="px-sm py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider
+                                {% if order['status'] == 'PENDING' %} bg-amber-100 text-amber-800
+                                {% elif order['status'] == 'ACCEPTED' %} bg-blue-100 text-blue-800
+                                {% elif order['status'] == 'READY_FOR_PICKUP' %} bg-indigo-100 text-indigo-800
+                                {% elif order['status'] == 'OUT_FOR_DELIVERY' %} bg-purple-100 text-purple-800
+                                {% else %} bg-emerald-100 text-emerald-800 {% endif %}">
+                                {{ order['status'] }}
+                            </span>
+                        </div>
+
+                        <!-- Customer Info -->
+                        <div class="text-xs text-on-surface-variant space-y-[2px]">
+                            <p><strong>Customer:</strong> {{ order['customer_name'] }} ({{ order['customer_phone'] }})</p>
+                            <p><strong>Address:</strong> {{ order['customer_address'] }}</p>
+                        </div>
+
+                        <!-- Items list -->
+                        <div class="bg-surface-container-lowest rounded-xl p-sm border border-border-subtle/30 space-y-1">
+                            {% for item in items %}
+                            <div class="flex justify-between text-xs">
+                                <span class="text-on-surface-variant">{{ item['name'] }} x {{ item['quantity'] }}</span>
+                                <span class="font-bold text-on-surface">₹{{ item['price'] * item['quantity'] }}</span>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- Action Triggers -->
+                    <div class="mt-md pt-sm border-t border-border-subtle/50 flex justify-between items-center gap-sm">
+                        <div>
+                            <span class="text-[10px] text-text-muted block">TOTAL AMOUNT</span>
+                            <span class="font-bold text-primary">₹{{ order['total_amount'] }}</span>
+                        </div>
+                        
+                        <div class="flex items-center gap-xs">
+                            {% if order['status'] == 'PENDING' %}
+                            <button onclick="acceptOrder({{ order['id'] }})" class="bg-primary text-white text-xs px-md py-sm rounded-full font-label-bold shadow-sm hover:scale-95 transition-transform">
+                                Accept Order
+                            </button>
+                            {% elif order['status'] == 'ACCEPTED' %}
+                            <button onclick="markReady({{ order['id'] }})" class="bg-indigo-600 text-white text-xs px-md py-sm rounded-full font-label-bold shadow-sm hover:scale-95 transition-transform">
+                                Mark as Ready
+                            </button>
+                            {% elif order['status'] == 'READY_FOR_PICKUP' %}
+                            <div class="bg-indigo-50 border border-indigo-200 text-indigo-800 px-sm py-1 rounded-xl flex flex-col items-center">
+                                <span class="text-[8px] font-bold uppercase tracking-widest text-indigo-700">Pickup OTP</span>
+                                <span class="text-sm font-black tracking-widest">{{ order['pickup_otp'] }}</span>
+                            </div>
+                            {% elif order['status'] == 'OUT_FOR_DELIVERY' %}
+                            <span class="text-xs text-purple-700 font-bold flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[16px]">local_shipping</span>
+                                Out for Delivery
+                            </span>
+                            {% else %}
+                            <span class="text-xs text-emerald-700 font-bold flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[16px]">check_circle</span>
+                                Completed
+                            </span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="col-span-full text-center py-xl bg-white rounded-3xl border border-border-subtle">
+                    <span class="material-symbols-outlined text-[48px] text-outline mb-md">inbox</span>
+                    <p class="font-body-md text-on-surface-variant">No active orders right now.</p>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- Shop Inventory Catalogue Management -->
+    <section class="space-y-md">
+        <h2 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface flex items-center gap-sm">
+            <span class="material-symbols-outlined text-primary">inventory_2</span>
+            Shop Catalogue (Inventory Toggle)
+        </h2>
+        
+        <div class="bg-white rounded-3xl p-md border border-border-subtle shadow-sm divide-y divide-border-subtle/50">
+            {% for product in products %}
+            <div class="flex justify-between items-center py-sm">
+                <div>
+                    <h3 class="font-label-bold text-on-surface text-sm">{{ product['name'] }}</h3>
+                    <p class="text-xs text-primary font-bold">₹{{ product['price'] }}</p>
+                </div>
+                <div class="flex items-center gap-md">
+                    <span class="text-xs {% if product['is_available'] %} text-primary font-bold {% else %} text-red-500 font-semibold {% endif %}" id="prod-status-lbl-{{ product['id'] }}">
+                        {% if product['is_available'] %} Available {% else %} Out of Stock {% endif %}
+                    </span>
+                    <!-- Tailwind premium custom Toggle Switch -->
+                    <button onclick="toggleProductAvailability({{ product['id'] }})" 
+                        id="toggle-btn-{{ product['id'] }}"
+                        class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none 
+                        {% if product['is_available'] %} bg-primary {% else %} bg-slate-200 {% endif %}">
+                        <span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out
+                            {% if product['is_available'] %} translate-x-5 {% else %} translate-x-0 {% endif %}">
+                        </span>
+                    </button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+</main>
+
+<script>
+    // Synthesis beep sound generator via Web Audio API
+    let audioCtx = null;
+    function playAlertSound() {
+        try {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            
+            // Dual chime sound
+            const osc1 = audioCtx.createOscillator();
+            const osc2 = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            
+            osc1.type = 'sine';
+            osc1.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+            
+            osc2.type = 'sine';
+            osc2.frequency.setValueAtTime(659.25, audioCtx.currentTime); // E5
+            
+            gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.6);
+            
+            osc1.connect(gainNode);
+            osc2.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            
+            osc1.start();
+            osc2.start();
+            
+            osc1.stop(audioCtx.currentTime + 0.6);
+            osc2.stop(audioCtx.currentTime + 0.6);
+        } catch (e) {
+            console.log("Audio Synthesis Failed", e);
+        }
+    }
+
+    function acceptOrder(orderId) {
+        fetch(`/api/vendor/order/accept/${orderId}`, { method: 'POST' })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                window.location.reload();
+            }
+        });
+    }
+
+    function markReady(orderId) {
+        fetch(`/api/vendor/order/ready/${orderId}`, { method: 'POST' })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                alert(`Order marked ready! Give this Pickup OTP to the Delivery Boy: ${data.pickup_otp}`);
+                window.location.reload();
+            }
+        });
+    }
+
+    function toggleProductAvailability(prodId) {
+        fetch(`/api/vendor/product/toggle/${prodId}`, { method: 'POST' })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                const label = document.getElementById(`prod-status-lbl-${prodId}`);
+                const btn = document.getElementById(`toggle-btn-${prodId}`);
+                const knob = btn.querySelector('span');
+                
+                if (data.is_available) {
+                    label.textContent = "Available";
+                    label.className = "text-xs text-primary font-bold";
+                    btn.className = "relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out bg-primary";
+                    knob.className = "pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-5";
+                } else {
+                    label.textContent = "Out of Stock";
+                    label.className = "text-xs text-red-500 font-semibold";
+                    btn.className = "relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out bg-slate-200";
+                    knob.className = "pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-0";
+                }
+            }
+        });
+    }
+
+    // JS Polling: check for new incoming orders every 10 seconds
+    let lastPendingCount = 0;
+    function pollIncomingOrders() {
+        const shopId = "{{ shop['id'] }}";
+        fetch(`/api/check-orders?shop_id=${shopId}`)
+        .then(res => res.json())
+        .then(data => {
+            const banner = document.getElementById('pending-alert-banner');
+            
+            if (data.pending_count > 0) {
+                banner.classList.remove('hidden');
+                
+                // Play notification alert if a brand new pending order arrives
+                if (data.pending_count > lastPendingCount) {
+                    playAlertSound();
+                }
+            } else {
+                banner.classList.add('hidden');
+            }
+            
+            lastPendingCount = data.pending_count;
+            
+            // Check if active statuses changed on the screen, reload if yes
+            let mismatch = false;
+            data.orders.forEach(srvOrder => {
+                const oCard = document.querySelector(`.order-card[data-order-id="${srvOrder.id}"]`);
+                if (oCard) {
+                    const localStatus = oCard.getAttribute('data-order-status');
+                    if (localStatus !== srvOrder.status) {
+                        mismatch = true;
+                    }
+                } else {
+                    // New order exists in database but not yet rendered on screen
+                    mismatch = true;
+                }
+            });
+            
+            if (mismatch) {
+                window.location.reload();
+            }
+        })
+        .catch(err => console.log(err));
+    }
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        // Initial check and start poll loop
+        pollIncomingOrders();
+        setInterval(pollIncomingOrders, 10000);
+        
+        // Audio context initializer trigger
+        document.body.addEventListener('click', () => {
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }, { once: true });
+    });
+</script>
+{% endblock %}

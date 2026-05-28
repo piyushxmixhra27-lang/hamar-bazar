@@ -1,0 +1,167 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<!-- Top AppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex items-center px-container-margin py-xs glass-header bg-glass-overlay/80 shadow-sm border-b border-border-subtle/50">
+    <div class="flex items-center gap-md w-full">
+        <a class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors text-on-surface" href="/">
+            <span class="material-symbols-outlined">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+            <h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">{{ shop.shop_name }}</h1>
+            <p class="text-label-sm font-label-sm text-on-surface-variant flex items-center gap-1">
+                <span class="material-symbols-outlined text-[14px]">stars</span>
+                4.8 • 30-45 mins • {{ shop.category }} Category
+            </p>
+        </div>
+        <div class="ml-auto">
+            <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">favorite</span>
+        </div>
+    </div>
+</header>
+
+<main class="pt-24 px-container-margin pb-36 max-w-[1200px] mx-auto">
+    <!-- Search Bar Section -->
+    <div class="relative mb-lg">
+        <div class="absolute inset-y-0 left-md flex items-center pointer-events-none">
+            <span class="material-symbols-outlined text-on-secondary-container/60">search</span>
+        </div>
+        <input class="w-full h-12 pl-12 pr-md bg-card-bg border border-border-subtle rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all font-body-md shadow-sm" placeholder="Search in this store..." type="text"/>
+    </div>
+
+    <!-- Horizontal Filters -->
+    <div class="flex gap-sm overflow-x-auto no-scrollbar pb-md -mx-container-margin px-container-margin">
+        <button class="px-md py-xs rounded-full border border-primary bg-primary text-white font-label-bold whitespace-nowrap">All</button>
+        <button class="px-md py-xs rounded-full border border-border-subtle bg-card-bg text-on-surface-variant font-label-bold whitespace-nowrap hover:bg-surface-container transition-all">Bestsellers</button>
+        <button class="px-md py-xs rounded-full border border-border-subtle bg-card-bg text-on-surface-variant font-label-bold whitespace-nowrap hover:bg-surface-container transition-all">Trending</button>
+    </div>
+
+    <!-- Section Title -->
+    <div class="flex items-center justify-between mb-md mt-sm">
+        <h2 class="font-headline-lg-mobile text-headline-lg-mobile font-bold">Featured Items</h2>
+    </div>
+
+    <!-- Product Grid (Vertical List of Clean Cards) -->
+    <div class="flex flex-col gap-md">
+        {% if products %}
+            {% for product in products %}
+            <div class="bg-card-bg rounded-xl p-md flex gap-md shadow-[0px_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0px_10px_30px_rgba(0,0,0,0.08)] transition-all group border border-border-subtle/40">
+                <div class="relative w-28 h-28 flex-shrink-0 bg-surface-container-low rounded-xl overflow-hidden">
+                    <div class="absolute top-1 left-1 bg-primary/15 text-primary text-[9px] font-bold px-xs py-[2px] rounded-sm z-10">EXCLUSIVES</div>
+                    <!-- Generative image fallback placeholder matching categories -->
+                    {% if shop.category == 'Kirana' %}
+                    <img alt="{{ product.name }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeX5jPy2jsPTrnAzBd4CBoePzHHtxWWzQguoOHMBWUg9Vb38SU-SZNXK2KtFz2YK5iDIMrXyGWOVYHYWVUsrOza6AWWJmlxChbCdDpMq2UKOKs0xW96ZjyQIh8tenSX4oZNZ_eDjNv9IFew08FsxfpsGQQuQoCqYsHm00VfMS_OsuEL_cFP2bVqGiduCEuoTrSKE4ajlciVNguvPtAVLyCApMbcalocLOPW4AveudgCnM5wa0CZcFl9ZD5xaQd_GOkgUrks6ms1nyg"/>
+                    {% elif shop.category == 'Veggies' %}
+                    <img alt="{{ product.name }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGrny2SBG48q-3QqJ-uQGXXW02Le2O2ORXZL63QZk0Lgg_wG48FIkuQcHjoIfF7nDyrxULtmMiI37jWX79OMo8pddPeh4e3jxacm4C870QVB7mZU0XqYMfveeIszgsXEqtZfbygo1L5CWrJdm_dt9sBGdRopdUgp2-vevMkP9qS5d0eMQ_uMgC7ji6qredPP4Z3H_7uwm07IwBHiOiJMq2cGXJ9Wfn53a5ovtkL9vsxVlQIrmZOVbT6KFkvvkq3a3h9QiJzakcjjq5"/>
+                    {% elif shop.category == 'Cakes' %}
+                    <img alt="{{ product.name }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDh6pTR4_eMrJMxi6f-McA1Jjyydt47zxaziU2luJ6Olg2BVQjMEMA-rFzi45Mk_BEi-tTG-fMEdLmzGT9Fbn3N8lOFpjAQxBdf1ViE5xmcg85rvmzhL_FYF6dbkRmeFICY1GqI8kUKAB1Ug8g9IT2ka2ZfzbGIBe05avNyqlxNiGhBeso61BFoAg-1RwOMqVWT3C_MhUsLPU08rEdViF79Lp4Fcvc7wtSbP3kcM_SC1ok0xzGEpVWbrbd_huYFMIB_PtFY5YaxukT3"/>
+                    {% else %}
+                    <img alt="{{ product.name }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoXdiF1yYS0thxGhnkiMVs2f4PbQYe0JRcGwwMJg8G0gZtZm09FCGSYzGSE1i0VmQIYl6HvQlPrAk4B3zZKoZk76issgob3dwghDjQ5__E7rlpmfaw-5u1sYm4oDVz0RtiKg_gyhq90nvD9XOYxR4OTJUD2EZYxrZfFUhSMHZj4mm0ltytSCGUWUPsm4fhMq1idzNy1_lOkhtvbcxjxplrGg0_6uHUJyhPOB2BN-T7rHRYT4J4BWhzwQHgThLmH-a9AmmNJK_5aSZc"/>
+                    {% endif %}
+                </div>
+                <div class="flex flex-col flex-grow py-1">
+                    <h3 class="font-label-bold text-on-surface mb-1">{{ product.name }}</h3>
+                    <p class="text-label-sm text-on-secondary-container/60 mb-auto">Standard Unit Packaging</p>
+                    <div class="flex items-center justify-between mt-md">
+                        <div class="flex flex-col">
+                            <span class="text-on-surface font-bold text-lg">₹{{ product.price }}</span>
+                        </div>
+                        <button class="bg-primary text-on-primary w-10 h-10 rounded-full flex items-center justify-center hover:scale-95 transition-transform active:scale-90 shadow-sm" onclick="addToLocalCart({{ product.id }}, '{{ product.name }}', {{ product.price }}, {{ shop.id }}, '{{ shop.shop_name }}')">
+                            <span class="material-symbols-outlined">add</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="text-center py-xl bg-white rounded-3xl shadow-sm border border-border-subtle/50">
+                <span class="material-symbols-outlined text-[48px] text-outline mb-md">inventory_2</span>
+                <p class="font-body-md text-on-surface-variant">No available products found at this shop.</p>
+            </div>
+        {% endif %}
+    </div>
+</main>
+
+<!-- Floating View Cart Button -->
+<div class="fixed bottom-container-margin left-container-margin right-container-margin z-50 transform translate-y-32 transition-all duration-500 ease-out" id="cart-bar">
+    <a href="/cart" class="w-full bg-primary text-on-primary py-md px-lg rounded-2xl flex items-center justify-between shadow-[0px_10px_30px_rgba(0,110,34,0.3)] group overflow-hidden relative block">
+        <div class="absolute inset-0 bg-white/10 scale-x-0 group-active:scale-x-100 origin-left transition-transform duration-300"></div>
+        <div class="flex items-center gap-md relative z-10">
+            <div class="bg-on-primary/20 p-2 rounded-lg flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+            </div>
+            <div class="flex flex-col items-start">
+                <span class="font-label-bold" id="item-count">0 Items Added</span>
+                <span class="text-label-sm text-on-primary/80" id="cart-store-name">From {{ shop.shop_name }}</span>
+            </div>
+        </div>
+        <div class="flex items-center gap-xs relative z-10">
+            <span class="font-bold text-lg" id="cart-total">₹0</span>
+            <span class="material-symbols-outlined">arrow_forward_ios</span>
+        </div>
+    </a>
+</div>
+
+<script>
+    function addToLocalCart(id, name, price, shopId, shopName) {
+        let currentShopId = localStorage.getItem('hamar_bazar_shop_id');
+        let cart = JSON.parse(localStorage.getItem('hamar_bazar_cart') || '[]');
+        
+        // Multi-shop/vendor protection constraint validation
+        if (currentShopId && parseInt(currentShopId) !== shopId && cart.length > 0) {
+            if (confirm("Cart contains items from another shop. Do you want to clear your cart to buy from this store?")) {
+                cart = [];
+                localStorage.setItem('hamar_bazar_shop_id', shopId);
+                localStorage.setItem('hamar_bazar_shop_name', shopName);
+            } else {
+                return;
+            }
+        } else if (!currentShopId || cart.length === 0) {
+            localStorage.setItem('hamar_bazar_shop_id', shopId);
+            localStorage.setItem('hamar_bazar_shop_name', shopName);
+        }
+        
+        // Add item or increment quantity
+        const existingItem = cart.find(item => item.id === id);
+        if (existingItem) {
+            existingItem.quantity += 1;
+        } else {
+            cart.push({ id: id, name: name, price: price, quantity: 1 });
+        }
+        
+        localStorage.setItem('hamar_bazar_cart', JSON.stringify(cart));
+        updateCartFloatingBar(shopName);
+        
+        // Vibrate simulation
+        if (window.navigator.vibrate) {
+            window.navigator.vibrate(50);
+        }
+    }
+    
+    function updateCartFloatingBar(shopName) {
+        const cart = JSON.parse(localStorage.getItem('hamar_bazar_cart') || '[]');
+        const cartBar = document.getElementById('cart-bar');
+        const itemCount = document.getElementById('item-count');
+        const cartTotal = document.getElementById('cart-total');
+        
+        if (cart.length > 0) {
+            const totalQuantity = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalCost = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            itemCount.textContent = `${totalQuantity} Item${totalQuantity > 1 ? 's' : ''} Added`;
+            cartTotal.textContent = `₹${totalCost}`;
+            
+            cartBar.classList.remove('translate-y-32');
+            cartBar.classList.add('translate-y-0');
+        } else {
+            cartBar.classList.remove('translate-y-0');
+            cartBar.classList.add('translate-y-32');
+        }
+    }
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        const shopName = "{{ shop.shop_name }}";
+        updateCartFloatingBar(shopName);
+    });
+</script>
+{% endblock %}

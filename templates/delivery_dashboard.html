@@ -1,0 +1,204 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<!-- Top Header -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container-margin py-xs bg-glass-overlay/85 backdrop-blur-2xl shadow-sm border-b border-border-subtle/50">
+    <div class="flex items-center gap-xs">
+        <span class="material-symbols-outlined text-primary text-[28px]">local_shipping</span>
+        <div class="flex flex-col">
+            <h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">Delivery Partner Panel</h1>
+            <p class="text-label-sm font-label-sm text-text-muted">Rider: {{ current_delivery_boy_name }}</p>
+        </div>
+    </div>
+</header>
+
+<main class="pt-24 pb-36 px-container-margin max-w-[800px] mx-auto space-y-lg">
+    
+    <!-- Active Delivery Jobs Assigned to Me -->
+    <section class="space-y-md">
+        <h2 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface flex items-center gap-sm">
+            <span class="material-symbols-outlined text-primary">task_alt</span>
+            My Active Deliveries
+        </h2>
+        
+        <div class="flex flex-col gap-md">
+            {% if my_orders %}
+                {% for order in my_orders %}
+                <div class="bg-white rounded-3xl p-md shadow-sm border border-border-subtle space-y-md">
+                    <div class="flex justify-between items-start pb-xs border-b border-border-subtle/50">
+                        <div>
+                            <span class="font-bold text-sm">Order #HB-{{ order.id }}</span>
+                            <p class="text-[10px] text-text-muted">Store: {{ order.shop_name }} ({{ order.category }})</p>
+                        </div>
+                        <span class="px-sm py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-primary/10 text-primary">
+                            {{ order.status }}
+                        </span>
+                    </div>
+
+                    <!-- Client Location details -->
+                    <div class="text-xs space-y-1 text-on-surface-variant">
+                        <p><strong>Customer Name:</strong> {{ order.customer_name }}</p>
+                        <p><strong>Customer Phone:</strong> {{ order.customer_phone }}</p>
+                        <p><strong>Delivery Address:</strong> {{ order.customer_address }}</p>
+                    </div>
+
+                    <!-- Double OTP validation panel -->
+                    <div class="bg-surface-container-lowest border border-border-subtle/50 rounded-2xl p-md space-y-sm">
+                        {% if order.status == 'READY_FOR_PICKUP' %}
+                        <!-- Step 1 Verification: Pickup OTP (entered at shop) -->
+                        <div class="space-y-xs">
+                            <label class="block text-xs font-bold text-indigo-700 uppercase tracking-wider">Step 1: Verify Pickup from Shop</label>
+                            <p class="text-[10px] text-text-muted">Ask the shopkeeper for the **Pickup OTP** flashing on their screen.</p>
+                            <div class="flex gap-sm">
+                                <input type="text" id="pickup-otp-input-{{ order.id }}" placeholder="Enter 4-Digit OTP" maxlength="4"
+                                    class="bg-white border border-border-subtle rounded-xl px-sm py-xs text-center font-bold tracking-widest text-sm w-36 focus:outline-none focus:ring-1 focus:ring-primary">
+                                <button onclick="verifyPickup({{ order.id }})" class="bg-indigo-600 text-white text-xs px-md py-xs rounded-xl font-label-bold hover:scale-95 transition-transform">
+                                    Verify Pickup
+                                </button>
+                            </div>
+                        </div>
+                        {% elif order.status == 'OUT_FOR_DELIVERY' %}
+                        <!-- Step 2 Verification: Delivery OTP (entered at customer home) -->
+                        <div class="space-y-xs">
+                            <label class="block text-xs font-bold text-emerald-700 uppercase tracking-wider">Step 2: Verify Delivery to Customer</label>
+                            <p class="text-[10px] text-text-muted">Ask the customer for the **Delivery OTP** flashing on their track order screen.</p>
+                            <div class="flex gap-sm">
+                                <input type="text" id="delivery-otp-input-{{ order.id }}" placeholder="Enter 4-Digit OTP" maxlength="4"
+                                    class="bg-white border border-border-subtle rounded-xl px-sm py-xs text-center font-bold tracking-widest text-sm w-36 focus:outline-none focus:ring-1 focus:ring-primary">
+                                <button onclick="verifyDelivery({{ order.id }})" class="bg-emerald-600 text-white text-xs px-md py-xs rounded-xl font-label-bold hover:scale-95 transition-transform">
+                                    Complete Delivery
+                                </button>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="text-center py-lg bg-white rounded-3xl border border-border-subtle/50">
+                    <p class="text-xs text-text-muted font-bold">You don't have any active deliveries claimed right now.</p>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- Global Claimable Job Pool -->
+    <section class="space-y-md">
+        <h2 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface flex items-center gap-sm">
+            <span class="material-symbols-outlined text-primary">local_mall</span>
+            Global Job Pool (Claim Orders)
+        </h2>
+        
+        <div class="flex flex-col gap-sm" id="job-pool-list">
+            {% if pool_orders %}
+                {% for order in pool_orders %}
+                <div class="bg-white rounded-3xl p-md shadow-sm border border-border-subtle flex justify-between items-center hover:border-primary/20 transition-all">
+                    <div>
+                        <div class="flex items-center gap-xs">
+                            <span class="font-bold text-sm">Order #HB-{{ order.id }}</span>
+                            <span class="bg-indigo-50 text-indigo-700 text-[8px] font-bold px-sm py-0.5 rounded-full uppercase tracking-wider">Ready</span>
+                        </div>
+                        <p class="text-xs text-on-surface-variant font-medium mt-1">From: <strong>{{ order.shop_name }}</strong> ({{ order.category }})</p>
+                        <p class="text-[10px] text-text-muted mt-[2px]">To: {{ order.customer_address }}</p>
+                    </div>
+                    
+                    <button onclick="claimOrder({{ order.id }})" class="bg-primary text-white text-xs px-md py-sm rounded-full font-label-bold shadow-sm hover:scale-95 transition-transform active:scale-90 shrink-0">
+                        Claim Job
+                    </button>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="text-center py-xl bg-white rounded-3xl border border-border-subtle">
+                    <span class="material-symbols-outlined text-[40px] text-outline mb-sm">task_alt</span>
+                    <p class="text-xs text-on-surface-variant">All orders are currently handled! Check back later.</p>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+</main>
+
+<script>
+    function claimOrder(orderId) {
+        fetch(`/api/delivery/order/claim/${orderId}`, { method: 'POST' })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                alert(data.message);
+                window.location.reload();
+            } else {
+                alert("Failed to claim: " + data.message);
+            }
+        });
+    }
+
+    function verifyPickup(orderId) {
+        const otpInput = document.getElementById(`pickup-otp-input-${orderId}`);
+        const otpVal = otpInput.value.trim();
+        
+        if (otpVal.length !== 4) {
+            alert("Please enter a valid 4-digit numeric OTP.");
+            return;
+        }
+        
+        fetch(`/api/delivery/order/pickup/${orderId}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ otp: otpVal })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                alert(data.message);
+                window.location.reload();
+            } else {
+                alert("Pickup verification failed: " + data.message);
+            }
+        });
+    }
+
+    function verifyDelivery(orderId) {
+        const otpInput = document.getElementById(`delivery-otp-input-${orderId}`);
+        const otpVal = otpInput.value.trim();
+        
+        if (otpVal.length !== 4) {
+            alert("Please enter a valid 4-digit numeric OTP.");
+            return;
+        }
+        
+        fetch(`/api/delivery/order/deliver/${orderId}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ otp: otpVal })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                alert(data.message);
+                window.location.reload();
+            } else {
+                alert("Delivery verification failed: " + data.message);
+            }
+        });
+    }
+
+    // Polling available job pool counts every 10 seconds
+    let lastPoolCount = 0;
+    function pollJobPool() {
+        const delvBoyId = "{{ current_delivery_boy_id }}";
+        fetch(`/api/check-orders?delivery_boy_id=${delvBoyId}`)
+        .then(res => res.json())
+        .then(data => {
+            if (data.pool_count !== lastPoolCount) {
+                // If pool count changes, trigger hot reload of pool list
+                window.location.reload();
+            }
+            lastPoolCount = data.pool_count;
+        })
+        .catch(err => console.log(err));
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        setInterval(pollJobPool, 10000);
+    });
+</script>
+{% endblock %}

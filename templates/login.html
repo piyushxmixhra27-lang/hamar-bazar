@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Login - Hamar Bazar</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#006e22",
+              "primary-container": "#5DBB63",
+              "background": "#f9f9f9",
+              "card-bg": "#FFFFFF"
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+        body { font-family: 'Poppins', sans-serif; background: linear-gradient(135deg, #006e22 0%, #1e3c72 100%); }
+        .glass-card { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); border: 1px solid rgba(255, 255, 255, 0.25); }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-md">
+    
+    <div class="w-full max-w-md glass-card rounded-[32px] p-lg shadow-2xl space-y-lg">
+        <!-- Logo and Heading -->
+        <div class="text-center space-y-xs">
+            <div class="w-16 h-16 rounded-3xl bg-primary text-white flex items-center justify-center mx-auto shadow-md">
+                <span class="material-symbols-outlined text-[36px]">local_mall</span>
+            </div>
+            <h1 class="text-3xl font-extrabold text-slate-800 tracking-tight mt-sm">Hamar Bazar</h1>
+            <p class="text-xs text-slate-500 font-medium">Hyperlocal Monopolistic E-Commerce Gateway</p>
+        </div>
+
+        <form action="/login" method="POST" class="space-y-md">
+            <!-- Select Role -->
+            <div class="space-y-xs">
+                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">Select Access Role</label>
+                <select name="role" id="role-select" onchange="handleRoleChange()" required
+                    class="w-full bg-white border border-slate-200 rounded-xl px-md py-sm text-sm focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary">
+                    <option value="customer">Customer ( राहुल शर्मा )</option>
+                    <option value="vendor">Vendor Panel ( दुकानदार )</option>
+                    <option value="delivery">Delivery Partner ( अमित कुमार )</option>
+                    <option value="admin">Super Admin Control ( कंट्रोल पैनल )</option>
+                </select>
+            </div>
+
+            <!-- Dynamic Vendor Shop Selector (Only shown when Vendor selected) -->
+            <div class="space-y-xs hidden" id="vendor-shop-selection">
+                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">Select Registered Shop</label>
+                <select name="shop_id" class="w-full bg-white border border-slate-200 rounded-xl px-md py-sm text-sm focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary">
+                    {% for shop in shops %}
+                    <option value="{{ shop['id'] }}">{{ shop['shop_name'] }} ({{ shop['category'] }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Fake credentials fields just to look exceptionally premium -->
+            <div class="space-y-xs">
+                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">Username / Mobile</label>
+                <input type="text" placeholder="Enter credentials (Auto-filled)" disabled
+                    class="w-full bg-slate-100 border border-slate-200 rounded-xl px-md py-sm text-sm text-slate-400 focus:outline-none">
+            </div>
+
+            <button type="submit" class="w-full bg-primary text-white font-headline-lg-mobile py-md rounded-full shadow-[0px_10px_30px_rgba(0,110,34,0.2)] hover:scale-98 transition-transform active:scale-95 text-sm font-bold mt-lg">
+                Access Panel
+            </button>
+        </form>
+
+        <div class="text-center">
+            <span class="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Hamar Bazar Monopolistic Network</span>
+        </div>
+    </div>
+
+    <script>
+        function handleRoleChange() {
+            const roleSelect = document.getElementById('role-select');
+            const shopSelectDiv = document.getElementById('vendor-shop-selection');
+            if (roleSelect.value === 'vendor') {
+                shopSelectDiv.classList.remove('hidden');
+            } else {
+                shopSelectDiv.classList.add('hidden');
+            }
+        }
+        document.addEventListener('DOMContentLoaded', handleRoleChange);
+    </script>
+</body>
+</html>

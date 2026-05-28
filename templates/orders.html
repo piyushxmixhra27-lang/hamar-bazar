@@ -1,0 +1,219 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<!-- Top Navigation Anchor -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container-margin py-xs bg-glass-overlay/80 backdrop-blur-2xl dark:bg-on-background/80 shadow-sm border-b border-border-subtle/50">
+    <div class="flex items-center gap-sm">
+        <a class="material-symbols-outlined text-primary p-xs hover:opacity-80 transition-opacity text-on-surface" href="/">arrow_back</a>
+        <h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-primary-fixed-dim">Your Orders</h1>
+    </div>
+    <div class="flex items-center gap-xs">
+        <span class="material-symbols-outlined text-primary" data-icon="location_on">location_on</span>
+        <span class="font-body-md text-on-surface-variant font-bold">Track Live</span>
+    </div>
+</header>
+
+<main class="pt-20 px-container-margin space-y-lg pb-36 max-w-[800px] mx-auto">
+    {% if orders %}
+        {% for o_data in orders %}
+        {% set order = o_data['order'] %}
+        {% set items = o_data['items'] %}
+        
+        <section class="bg-white rounded-3xl p-lg shadow-[0px_4px_20px_rgba(0,0,0,0.04)] border border-border-subtle space-y-md" id="order-section-{{ order['id'] }}" data-order-status="{{ order['status'] }}">
+            
+            <div class="flex justify-between items-center pb-sm border-b border-border-subtle/50">
+                <div>
+                    <h2 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface">{{ order['shop_name'] }}</h2>
+                    <p class="text-label-sm text-text-muted">Order #HB-{{ order['id'] }} • {{ order['created_at'] }}</p>
+                </div>
+                <div class="text-right">
+                    <span class="px-sm py-1 rounded-full text-xs font-bold uppercase tracking-wider
+                        {% if order['status'] == 'PENDING' %} bg-amber-100 text-amber-800
+                        {% elif order['status'] == 'ACCEPTED' %} bg-blue-100 text-blue-800
+                        {% elif order['status'] == 'READY_FOR_PICKUP' %} bg-indigo-100 text-indigo-800
+                        {% elif order['status'] == 'OUT_FOR_DELIVERY' %} bg-purple-100 text-purple-800
+                        {% else %} bg-emerald-100 text-emerald-800 {% endif %}">
+                        {{ order['status'] }}
+                    </span>
+                </div>
+            </div>
+
+            <!-- OTP Card for Customer (Only when OUT_FOR_DELIVERY) -->
+            {% if order['status'] == 'OUT_FOR_DELIVERY' %}
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-md flex items-center justify-between">
+                <div class="flex items-center gap-md">
+                    <span class="material-symbols-outlined text-emerald-600 text-[32px]">security</span>
+                    <div>
+                        <p class="text-xs font-bold text-emerald-800 uppercase tracking-wider">Share Delivery OTP</p>
+                        <p class="text-label-sm text-emerald-700">Give this to the delivery partner when they arrive.</p>
+                    </div>
+                </div>
+                <span class="text-2xl font-black text-emerald-800 tracking-widest bg-white border border-emerald-200 px-md py-xs rounded-xl shadow-sm">{{ order['delivery_otp'] }}</span>
+            </div>
+            {% endif %}
+
+            <!-- Live Status Timeline (Only for non-Delivered active orders) -->
+            {% if order['status'] != 'DELIVERED' %}
+            <div class="bg-surface-container-lowest border border-border-subtle/50 rounded-2xl p-md">
+                <p class="text-xs font-bold text-secondary uppercase tracking-wider mb-md">Live Status Timeline</p>
+                
+                <div class="flex flex-col gap-0 timeline-container" data-order-id="{{ order['id'] }}">
+                    <!-- Step 1: Placed -->
+                    <div class="flex gap-md items-start">
+                        <div class="flex flex-col items-center">
+                            <div class="w-5 h-5 rounded-full flex items-center justify-center bg-primary text-white">
+                                <span class="material-symbols-outlined text-[10px]">check</span>
+                            </div>
+                            <div class="w-0.5 h-10 bg-primary"></div>
+                        </div>
+                        <div class="pb-3">
+                            <p class="text-xs font-bold text-primary">Order Placed</p>
+                            <p class="text-[10px] text-text-muted">Awaiting shop confirmation</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Accepted -->
+                    <div class="flex gap-md items-start">
+                        <div class="flex flex-col items-center">
+                            <div class="w-5 h-5 rounded-full flex items-center justify-center 
+                                {% if order['status'] in ['ACCEPTED', 'READY_FOR_PICKUP', 'OUT_FOR_DELIVERY'] %} bg-primary text-white {% else %} bg-surface-variant text-text-muted {% endif %}">
+                                {% if order['status'] in ['ACCEPTED', 'READY_FOR_PICKUP', 'OUT_FOR_DELIVERY'] %}
+                                <span class="material-symbols-outlined text-[10px]">check</span>
+                                {% endif %}
+                            </div>
+                            <div class="w-0.5 h-10 {% if order['status'] in ['READY_FOR_PICKUP', 'OUT_FOR_DELIVERY'] %} bg-primary {% else %} bg-surface-variant {% endif %}"></div>
+                        </div>
+                        <div class="pb-3">
+                            <p class="text-xs font-bold {% if order['status'] in ['ACCEPTED', 'READY_FOR_PICKUP', 'OUT_FOR_DELIVERY'] %} text-primary {% else %} text-text-muted {% endif %}">Accepted</p>
+                            <p class="text-[10px] text-text-muted">Vendor is packing items</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Ready -->
+                    <div class="flex gap-md items-start">
+                        <div class="flex flex-col items-center">
+                            <div class="w-5 h-5 rounded-full flex items-center justify-center 
+                                {% if order['status'] in ['READY_FOR_PICKUP', 'OUT_FOR_DELIVERY'] %} bg-primary text-white {% else %} bg-surface-variant text-text-muted {% endif %}">
+                                {% if order['status'] in ['READY_FOR_PICKUP', 'OUT_FOR_DELIVERY'] %}
+                                <span class="material-symbols-outlined text-[10px]">check</span>
+                                {% endif %}
+                            </div>
+                            <div class="w-0.5 h-10 {% if order['status'] in ['OUT_FOR_DELIVERY'] %} bg-primary {% else %} bg-surface-variant {% endif %}"></div>
+                        </div>
+                        <div class="pb-3">
+                            <p class="text-xs font-bold {% if order['status'] in ['READY_FOR_PICKUP', 'OUT_FOR_DELIVERY'] %} text-primary {% else %} text-text-muted {% endif %}">Ready for Pickup</p>
+                            <p class="text-[10px] text-text-muted">Delivery boy is claiming the package</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Out for Delivery -->
+                    <div class="flex gap-md items-start">
+                        <div class="flex flex-col items-center">
+                            <div class="w-5 h-5 rounded-full flex items-center justify-center 
+                                {% if order['status'] == 'OUT_FOR_DELIVERY' %} bg-primary text-white step-pulse {% else %} bg-surface-variant text-text-muted {% endif %}">
+                                {% if order['status'] == 'OUT_FOR_DELIVERY' %}
+                                <span class="material-symbols-outlined text-[10px]">local_shipping</span>
+                                {% endif %}
+                            </div>
+                            <div class="w-0.5 h-10 bg-surface-variant"></div>
+                        </div>
+                        <div class="pb-3">
+                            <p class="text-xs font-bold {% if order['status'] == 'OUT_FOR_DELIVERY' %} text-primary {% else %} text-text-muted {% endif %}">Out for Delivery</p>
+                            <p class="text-[10px] text-text-muted">Rider heading to your address</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 5: Delivered -->
+                    <div class="flex gap-md items-start">
+                        <div class="flex flex-col items-center">
+                            <div class="w-5 h-5 rounded-full bg-surface-variant text-text-muted"></div>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-text-muted">Delivered</p>
+                            <p class="text-[10px] text-text-muted">Expected shortly</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Items List -->
+            <div class="bg-surface-container-low/50 rounded-2xl p-md border border-border-subtle/30 space-y-sm">
+                <p class="text-xs font-bold text-secondary uppercase tracking-wider">Ordered Items</p>
+                {% for item in items %}
+                <div class="flex justify-between items-center text-sm">
+                    <span class="text-on-surface">{{ item['name'] }} <span class="text-text-muted text-xs">x {{ item['quantity'] }}</span></span>
+                    <span class="font-bold text-on-surface">₹{{ item['price'] * item['quantity'] }}</span>
+                </div>
+                {% endfor %}
+                <div class="pt-sm border-t border-border-subtle/50 flex justify-between items-center">
+                    <span class="font-bold text-on-surface">Total Bill</span>
+                    <span class="font-headline-lg-mobile text-primary font-bold">₹{{ order['total_amount'] }}</span>
+                </div>
+            </div>
+        </section>
+        {% endfor %}
+    {% else %}
+        <div class="text-center py-xl bg-white rounded-3xl border border-border-subtle shadow-sm">
+            <span class="material-symbols-outlined text-[56px] text-outline mb-md">receipt_long</span>
+            <p class="font-body-md text-on-surface-variant">No orders placed yet. Add items to cart to checkout!</p>
+            <a href="/" class="mt-md inline-block bg-primary text-white px-md py-sm rounded-full font-label-bold text-xs">
+                Browse Shops
+            </a>
+        </div>
+    {% endif %}
+</main>
+
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-40 flex justify-around items-center px-lg py-sm pb-safe bg-glass-overlay/80 backdrop-blur-2xl dark:bg-on-background/80 rounded-t-xl shadow-[0px_-4px_20px_rgba(0,0,0,0.04)]">
+    <a class="flex flex-col items-center justify-center text-on-secondary-container/60 dark:text-surface-variant hover:bg-surface-container-low/50 rounded-xl transition-all p-1" href="/">
+        <span class="material-symbols-outlined" data-icon="home">home</span>
+        <span class="font-label-bold text-label-bold">Home</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim transition-colors duration-300 scale-90" href="/orders">
+        <span class="material-symbols-outlined" data-icon="receipt_long" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+        <span class="font-label-bold text-label-bold">Orders</span>
+    </a>
+    <a class="relative flex flex-col items-center justify-center text-on-secondary-container/60 dark:text-surface-variant hover:bg-surface-container-low/50 rounded-xl transition-all p-1" href="/cart">
+        <span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+        <span class="font-label-bold text-label-bold">Cart</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-secondary-container/60 dark:text-surface-variant hover:bg-surface-container-low/50 rounded-xl transition-all p-1" href="#">
+        <span class="material-symbols-outlined" data-icon="person">person</span>
+        <span class="font-label-bold text-label-bold">Profile</span>
+    </a>
+</nav>
+
+<!-- JavaScript Polling for Real-time Timeline Status Changes -->
+<script>
+    function pollOrderStatuses() {
+        fetch('/api/check-orders?customer_id={{ current_user_id }}')
+        .then(res => res.json())
+        .then(data => {
+            if (data.orders && data.orders.length > 0) {
+                // If status of any order changed, trigger hot-reload for tracking timeline correctness
+                let stateChanged = false;
+                data.orders.forEach(srvOrder => {
+                    const orderSection = document.getElementById(`order-section-${srvOrder.id}`);
+                    if (orderSection) {
+                        const localStatus = orderSection.getAttribute('data-order-status');
+                        if (localStatus !== srvOrder.status) {
+                            stateChanged = true;
+                        }
+                    }
+                });
+                
+                if (stateChanged) {
+                    window.location.reload();
+                }
+            }
+        })
+        .catch(err => console.log("Status Polling Error: ", err));
+    }
+    
+    // Poll every 10 seconds as defined in the requirements
+    document.addEventListener('DOMContentLoaded', () => {
+        setInterval(pollOrderStatuses, 10000);
+    });
+</script>
+{% endblock %}
