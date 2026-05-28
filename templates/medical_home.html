@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Hamar Bazar Medical</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#fffbff",
+                        "secondary": "#4b41e1",
+                        "tertiary": "#a53845",
+                        "on-primary-fixed": "#002110",
+                        "on-primary-fixed-variant": "#00522f",
+                        "error": "#ba1a1a",
+                        "outline": "#6d7a6f",
+                        "primary-fixed-dim": "#5cde97",
+                        "surface-dim": "#d5dcd4",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#645efb",
+                        "surface": "#f4fbf3",
+                        "surface-variant": "#dde4dc",
+                        "tertiary-fixed-dim": "#ffb3b6",
+                        "inverse-primary": "#5cde97",
+                        "on-tertiary-fixed": "#40000c",
+                        "surface-container-highest": "#dde4dc",
+                        "primary": "#006d40",
+                        "secondary-fixed": "#e2dfff",
+                        "background": "#f4fbf3",
+                        "inverse-on-surface": "#ecf3ea",
+                        "secondary-fixed-dim": "#c3c0ff",
+                        "on-background": "#161d18",
+                        "on-tertiary-container": "#6f0e21",
+                        "on-surface": "#161d18",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed": "#0f0069",
+                        "tertiary-container": "#f97883",
+                        "primary-container": "#2bb673",
+                        "on-surface-variant": "#3d4a40",
+                        "inverse-surface": "#2b322d",
+                        "on-tertiary-fixed-variant": "#85202f",
+                        "tertiary-fixed": "#ffdada",
+                        "primary-fixed": "#7afbb1",
+                        "surface-tint": "#006d40",
+                        "surface-container": "#e9f0e7",
+                        "surface-bright": "#f4fbf3",
+                        "on-primary-container": "#004024",
+                        "surface-container-low": "#eef6ed",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "outline-variant": "#bccabd",
+                        "on-secondary-fixed-variant": "#3323cc",
+                        "surface-container-high": "#e3eae2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "1rem",
+                        "md": "1.5rem",
+                        "margin-desktop": "48px",
+                        "lg": "2rem",
+                        "xs": "0.5rem",
+                        "unit": "4px",
+                        "xl": "3rem",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "max-width": "1440px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "label-md": ["Inter"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4fbf3;
+        }
+
+        .glass-header {
+            backdrop-filter: blur(10px);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .scale-active:active {
+            transform: scale(0.96);
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-surface">
+    <!-- Top App Bar -->
+    <header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md shadow-sm">
+        <div class="flex items-center justify-between px-margin-mobile h-16 w-full max-w-max-width mx-auto">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+                    <img alt="User profile" class="w-full h-full object-cover"
+                        data-alt="A professional close-up portrait of a friendly young man with a warm smile, set against a clean, soft-focus medical office background. The lighting is bright and natural, reinforcing a trustworthy and healthcare-oriented atmosphere. The overall aesthetic is high-quality, modern, and clinical yet approachable, utilizing a palette of soft whites and greens."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAG2wd_xh9owxGHlv7BPlkAGvmsP6KyPWkN8Nm1bvATl4402PujjXghJTPgPUEK_5iwCZ_S4GcbI_xsxXDjWuabW3GIBouZt4HukutN0mbFWxnZIc2K6pObziTC6PcTSx5rbIDDVMGOdmIP2kR4xANPFs-dXRKXoPoAH5CU33aPvivd59qi3m5WD5lK1YVDN5EZVVnTwGDun-0DUXQ92yHdhFHkAsFG1bIrmi_J6UI7hYktE9jhyTBJW5MWrU7ikYrUfs7CsrfFEFrR" />
+                </div>
+                <span class="font-headline-md text-headline-md font-bold text-primary">Hamar Bazar Medical</span>
+            </div>
+            <div class="flex items-center gap-1 text-primary cursor-pointer hover:opacity-80 transition-opacity">
+                <span class="material-symbols-outlined text-[18px]">location_on</span>
+                <span class="font-label-md text-label-md">HSR Layout</span>
+            </div>
+        </div>
+    </header>
+    <main class="pt-20 pb-24 px-margin-mobile max-w-max-width mx-auto space-y-6">
+        <!-- Greeting Section -->
+        <section class="animate-in fade-in slide-in-from-bottom-4 duration-700">
+            <h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background">Hello, Rahul 👋</h1>
+            <p class="font-body-md text-on-surface-variant mt-1">Get your medicines delivered at your doorstep.</p>
+        </section>
+        <!-- Search Bar -->
+        <section class="relative">
+            <div
+                class="flex items-center bg-surface-container-lowest border border-outline-variant rounded-xl px-4 h-14 shadow-sm focus-within:ring-2 focus-within:ring-primary transition-all">
+                <span class="material-symbols-outlined text-on-surface-variant">search</span>
+                <input class="bg-transparent border-none focus:ring-0 w-full font-body-md placeholder:text-outline"
+                    placeholder="Search medicines, healthcare products..." type="text" />
+            </div>
+        </section>
+        <!-- Primary Action: Upload Prescription -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div
+                class="relative overflow-hidden bg-primary-container text-on-primary-container p-6 rounded-2xl shadow-lg scale-active transition-transform cursor-pointer group" onclick="window.location.href='/medical/prescription'">
+                <div class="relative z-10">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="material-symbols-outlined text-4xl"
+                            style="font-variation-settings: 'FILL' 1;">description</span>
+                        <span
+                            class="bg-on-primary-container/20 text-on-primary-container px-3 py-1 rounded-full font-label-sm">Quick
+                            Process</span>
+                    </div>
+                    <h2 class="font-headline-md text-headline-md mb-1">Upload Prescription</h2>
+                    <p class="font-body-sm opacity-90 max-w-[200px]">Order faster with our prescription scanner</p>
+                </div>
+                <!-- Abstract visual element -->
+                <div
+                    class="absolute -right-8 -bottom-8 w-32 h-32 bg-on-primary-container/10 rounded-full blur-2xl group-hover:scale-110 transition-transform">
+                </div>
+            </div>
+            <!-- Emergency Delivery Banner -->
+            <div
+                class="relative overflow-hidden bg-secondary-container text-on-secondary-container p-6 rounded-2xl shadow-lg flex flex-col justify-center" onclick="window.location.href='/medical/medicines'">
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="material-symbols-outlined animate-pulse">bolt</span>
+                    <span class="font-label-md tracking-wider">EXPRESS</span>
+                </div>
+                <h2 class="font-headline-md text-headline-md">Delivery in 15 mins</h2>
+                <p class="font-body-sm opacity-90">Emergency medicines at lightning speed</p>
+                <div class="absolute right-4 bottom-4 opacity-20">
+                    <span class="material-symbols-outlined text-[80px]">local_shipping</span>
+                </div>
+            </div>
+        </section>
+        <!-- Categories Grid -->
+        <section>
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-headline-md text-headline-md text-on-surface">Shop by Category</h3>
+                <a href="/medical/medicines" class="text-primary font-label-md hover:underline">See All</a>
+            </div>
+            <div class="grid grid-cols-3 md:grid-cols-6 gap-4">
+                <!-- Category Item -->
+                <div class="flex flex-col items-center gap-2 group cursor-pointer">
+                    <div
+                        class="w-full aspect-square bg-surface-container-high rounded-2xl flex items-center justify-center group-hover:bg-primary-container/20 transition-colors">
+                        <span class="material-symbols-outlined text-primary text-3xl">thermostat</span>
+                    </div>
+                    <span class="font-label-sm text-center">Fever</span>
+                </div>
+                <div class="flex flex-col items-center gap-2 group cursor-pointer">
+                    <div
+                        class="w-full aspect-square bg-surface-container-high rounded-2xl flex items-center justify-center group-hover:bg-primary-container/20 transition-colors">
+                        <span class="material-symbols-outlined text-primary text-3xl">bloodtype</span>
+                    </div>
+                    <span class="font-label-sm text-center">Diabetes</span>
+                </div>
+                <div class="flex flex-col items-center gap-2 group cursor-pointer">
+                    <div
+                        class="w-full aspect-square bg-surface-container-high rounded-2xl flex items-center justify-center group-hover:bg-primary-container/20 transition-colors">
+                        <span class="material-symbols-outlined text-primary text-3xl">cardiology</span>
+                    </div>
+                    <span class="font-label-sm text-center">Heart Care</span>
+                </div>
+                <div class="flex flex-col items-center gap-2 group cursor-pointer">
+                    <div
+                        class="w-full aspect-square bg-surface-container-high rounded-2xl flex items-center justify-center group-hover:bg-primary-container/20 transition-colors">
+                        <span class="material-symbols-outlined text-primary text-3xl">child_care</span>
+                    </div>
+                    <span class="font-label-sm text-center">Baby Care</span>
+                </div>
+                <div class="flex flex-col items-center gap-2 group cursor-pointer">
+                    <div
+                        class="w-full aspect-square bg-surface-container-high rounded-2xl flex items-center justify-center group-hover:bg-primary-container/20 transition-colors">
+                        <span class="material-symbols-outlined text-primary text-3xl">medication</span>
+                    </div>
+                    <span class="font-label-sm text-center">Vitamins</span>
+                </div>
+                <div class="flex flex-col items-center gap-2 group cursor-pointer">
+                    <div
+                        class="w-full aspect-square bg-surface-container-high rounded-2xl flex items-center justify-center group-hover:bg-primary-container/20 transition-colors">
+                        <span class="material-symbols-outlined text-primary text-3xl">medical_services</span>
+                    </div>
+                    <span class="font-label-sm text-center">First Aid</span>
+                </div>
+            </div>
+        </section>
+        <!-- Nearby Trusted Pharmacies Section -->
+        <section>
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-headline-md text-headline-md text-on-surface">Nearby Trusted Pharmacies</h3>
+                <span class="material-symbols-outlined text-outline cursor-pointer">info</span>
+            </div>
+            <div class="flex flex-col gap-4">
+                <!-- Pharmacy Card -->
+                <div
+                    class="bg-surface-container-lowest p-4 rounded-2xl shadow-sm border border-outline-variant flex items-start gap-4 hover:shadow-md transition-shadow cursor-pointer">
+                    <div class="w-24 h-24 rounded-xl overflow-hidden flex-shrink-0">
+                        <img alt="Pharmacy store front" class="w-full h-full object-cover"
+                            data-alt="A clean and modern pharmacy storefront illuminated with bright cool-white lighting. The shelves are neatly organized with medical products, and the signage is clear and professional. The overall atmosphere conveys reliability, hygiene, and trust, featuring a color palette dominated by clinical whites and soft emerald greens."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgQ5u093t5-fBKBHNfI1ctPzgaW3jCcTHfu6glxnfZyjS3RTmYHl8k9587-3ORJzyEp7VmkorEQZDLT2zWmHFVuGSKBCpdm_hCDb5r85D3pmTOd6XSdcn0z7xi1wbYZ2AbvTr7xJZb38vB-7k5frzypiMxaEnXk-8gfJvKvcbwpvZf6cbeyJWVA9mpW6x9KGMMIWxnHaGsh5dtNWMShc4Hk1l30o-TcZd6dHnJZCKxJHx7x2TCqXCbChU61uMvgUHVDA9u030AtFhQ" />
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex items-center justify-between mb-1">
+                            <h4 class="font-headline-md text-[18px] text-on-surface leading-tight">Apollo Pharmacy -
+                                Sector 4</h4>
+                            <div class="flex items-center bg-primary-container/10 px-2 py-0.5 rounded text-primary">
+                                <span class="material-symbols-outlined text-[14px]"
+                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="font-label-sm ml-1">4.9</span>
+                            </div>
+                        </div>
+                        <p class="font-body-sm text-on-surface-variant flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[16px]">location_on</span>
+                            1.2 km away • HSR Layout
+                        </p>
+                        <div class="mt-3 flex gap-2">
+                            <span
+                                class="bg-surface-container-high text-on-surface-variant font-label-sm px-2 py-1 rounded">Open
+                                24/7</span>
+                            <span
+                                class="bg-primary-container/20 text-on-primary-container font-label-sm px-2 py-1 rounded">Verified</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Another Pharmacy Card -->
+                <div
+                    class="bg-surface-container-lowest p-4 rounded-2xl shadow-sm border border-outline-variant flex items-start gap-4 hover:shadow-md transition-shadow cursor-pointer">
+                    <div class="w-24 h-24 rounded-xl overflow-hidden flex-shrink-0">
+                        <img alt="Health Mart" class="w-full h-full object-cover"
+                            data-alt="An interior view of a bright and spacious modern medical clinic, focusing on a clean reception area with a minimalist aesthetic. The lighting is soft and ambient, highlighting sleek white surfaces and subtle green accents. The space feels premium, calming, and highly organized, embodying an expertly calm healthcare brand."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVGxuR8kdS6j6s7Eer63G89daTPZJGagiXXiACOS1BRXD6qOthvUExLwmksa9Q14QD6kT0BwsxSemrAtuvMF5jJyuyfpBHY7h99F3dzvGnpZZ2PQLg0rwEbhreDwQfepNmZoFZWJL1cG-MDF5aFURNafMsaP_VA8SUfrmR3c3r7ONSCuKHOvIrTjEKeRq1xEhhqOfMcjxnP-GPkIYru9sxQctVCMWYjxTSyxIpTjz17Z5qgMIkPZppe4NbbGArBAmiT31ORtlHo7E1" />
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex items-center justify-between mb-1">
+                            <h4 class="font-headline-md text-[18px] text-on-surface leading-tight">MedPlus Wellness
+                                Store</h4>
+                            <div class="flex items-center bg-primary-container/10 px-2 py-0.5 rounded text-primary">
+                                <span class="material-symbols-outlined text-[14px]"
+                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="font-label-sm ml-1">4.7</span>
+                            </div>
+                        </div>
+                        <p class="font-body-sm text-on-surface-variant flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[16px]">location_on</span>
+                            2.5 km away • Koramangala
+                        </p>
+                        <div class="mt-3 flex gap-2">
+                            <span
+                                class="bg-surface-container-high text-on-surface-variant font-label-sm px-2 py-1 rounded">Closes
+                                10 PM</span>
+                            <span
+                                class="bg-primary-container/20 text-on-primary-container font-label-sm px-2 py-1 rounded">Home
+                                Delivery</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Bottom Navigation Bar -->
+    <nav
+        class="fixed bottom-0 left-0 w-full flex justify-around items-center py-2 px-margin-mobile bg-surface dark:bg-surface-container-highest shadow-lg z-50 rounded-t-xl">
+        <a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary text-on-primary-container dark:text-on-primary rounded-xl px-4 py-1 scale-active transition-transform"
+            href="/medical">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+            <span class="font-label-sm text-label-sm">Home</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-container-high dark:hover:bg-surface-variant rounded-xl scale-active transition-transform"
+            href="/orders">
+            <span class="material-symbols-outlined">reorder</span>
+            <span class="font-label-sm text-label-sm">Orders</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-container-high dark:hover:bg-surface-variant rounded-xl scale-active transition-transform"
+            href="/medical/prescription">
+            <span class="material-symbols-outlined">description</span>
+            <span class="font-label-sm text-label-sm">Prescription</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-container-high dark:hover:bg-surface-variant rounded-xl scale-active transition-transform"
+            href="/">
+            <span class="material-symbols-outlined">grid_view</span>
+            <span class="font-label-sm text-label-sm">Main App</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-container-high dark:hover:bg-surface-variant rounded-xl scale-active transition-transform"
+            href="/profile">
+            <span class="material-symbols-outlined">person</span>
+            <span class="font-label-sm text-label-sm">Profile</span>
+        </a>
+    </nav>
+    <script>
+        // Simple micro-interaction for the search bar
+        const searchInput = document.querySelector('input');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('shadow-md', 'scale-[1.01]');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('shadow-md', 'scale-[1.01]');
+        });
+
+        // Greeting time logic
+        const greetingElement = document.querySelector('h1');
+        const hour = new Date().getHours();
+        let greeting = "Hello, Rahul 👋";
+        if (hour < 12) greeting = "Good Morning, Rahul ☀️";
+        else if (hour < 18) greeting = "Good Afternoon, Rahul 🌤️";
+        else greeting = "Good Evening, Rahul 🌙";
+        greetingElement.textContent = greeting;
+
+        // Custom JS handlers for categories and pharmacy listings to direct them to medicines listing
+        document.querySelectorAll('.grid-cols-3 > div').forEach(div => {
+            div.addEventListener('click', () => {
+                window.location.href = '/medical/medicines';
+            });
+        });
+        document.querySelectorAll('.flex.flex-col.gap-4 > div').forEach(div => {
+            div.addEventListener('click', () => {
+                window.location.href = '/medical/medicines';
+            });
+        });
+    </script>
+</body>
+
+</html>

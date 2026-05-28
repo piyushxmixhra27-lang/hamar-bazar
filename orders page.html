@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Hamar Bazar - Track Order</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "glass-overlay": "rgba(255, 255, 255, 0.7)",
+                      "surface-dim": "#dadada",
+                      "surface-variant": "#e2e2e2",
+                      "surface": "#f9f9f9",
+                      "on-background": "#1a1c1c",
+                      "secondary": "#555f6f",
+                      "outline-variant": "#becaba",
+                      "on-secondary-container": "#596373",
+                      "on-surface": "#1a1c1c",
+                      "on-secondary-fixed-variant": "#3d4756",
+                      "tertiary-fixed": "#ffd9e2",
+                      "surface-tint": "#006e22",
+                      "error": "#ba1a1a",
+                      "on-surface-variant": "#3f4a3d",
+                      "surface-container-low": "#f3f3f3",
+                      "on-primary-fixed": "#002105",
+                      "primary-fixed-dim": "#7cdb7f",
+                      "on-error": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "text-muted": "#6B7280",
+                      "on-primary": "#ffffff",
+                      "surface-container-high": "#e8e8e8",
+                      "surface-bright": "#f9f9f9",
+                      "outline": "#6f7a6c",
+                      "inverse-surface": "#2f3131",
+                      "tertiary": "#a23762",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary-fixed": "#3e001d",
+                      "secondary-container": "#d6e0f3",
+                      "inverse-primary": "#7cdb7f",
+                      "primary": "#006e22",
+                      "on-tertiary-fixed-variant": "#831e4a",
+                      "on-error-container": "#93000a",
+                      "error-container": "#ffdad6",
+                      "background": "#f9f9f9",
+                      "on-secondary-fixed": "#121c2a",
+                      "primary-container": "#5dbb63",
+                      "on-tertiary": "#ffffff",
+                      "tertiary-fixed-dim": "#ffb1c8",
+                      "tertiary-container": "#fc7fab",
+                      "surface-container-highest": "#e2e2e2",
+                      "primary-fixed": "#98f899",
+                      "inverse-on-surface": "#f1f1f1",
+                      "secondary-fixed": "#d9e3f6",
+                      "card-bg": "#FFFFFF",
+                      "on-primary-fixed-variant": "#005317",
+                      "on-tertiary-container": "#75123f",
+                      "surface-container": "#eeeeee",
+                      "on-primary-container": "#004713",
+                      "border-subtle": "#E5E7EB",
+                      "secondary-fixed-dim": "#bdc7d9"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "lg": "24px",
+                      "md": "16px",
+                      "sm": "12px",
+                      "xs": "8px",
+                      "base": "4px",
+                      "xl": "32px",
+                      "container-margin": "20px",
+                      "gutter": "16px"
+              },
+              "fontFamily": {
+                      "headline-xl": ["Poppins"],
+                      "label-sm": ["Poppins"],
+                      "label-bold": ["Poppins"],
+                      "headline-lg-mobile": ["Poppins"],
+                      "body-md": ["Poppins"],
+                      "body-lg": ["Poppins"],
+                      "headline-lg": ["Poppins"]
+              },
+              "fontSize": {
+                      "headline-xl": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                      "label-sm": ["11px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                      "label-bold": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["20px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-lg": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .glass-effect {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .scooter-anim {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .step-pulse {
+            animation: pulse-green 2s infinite;
+        }
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(0, 110, 34, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(0, 110, 34, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 110, 34, 0); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md min-h-screen pb-32">
+<!-- Top Navigation Anchor -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container-margin py-xs bg-glass-overlay/80 backdrop-blur-2xl dark:bg-on-background/80 shadow-sm">
+<div class="flex items-center gap-sm">
+<button class="material-symbols-outlined text-primary p-xs hover:opacity-80 transition-opacity" data-icon="arrow_back">arrow_back</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-primary-fixed-dim">Hamar Bazar</h1>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary" data-icon="location_on">location_on</span>
+<span class="font-body-md text-on-surface-variant">Order #HB-9421</span>
+</div>
+</header>
+<main class="pt-20 px-container-margin space-y-lg">
+<!-- Live Status Hero Section -->
+<section class="relative bg-surface-container-lowest rounded-[32px] p-lg shadow-[0px_4px_20px_rgba(0,0,0,0.04)] overflow-hidden border border-border-subtle">
+<div class="flex justify-between items-start z-10 relative">
+<div class="space-y-xs">
+<span class="bg-primary-container text-on-primary-container px-sm py-xs rounded-full font-label-bold text-label-bold tracking-wide">LIVE TRACKING</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Arriving in 8 mins</h2>
+<p class="text-on-secondary-container font-body-md opacity-80">Naveen is on his way with your order</p>
+</div>
+</div>
+<div class="flex justify-center py-lg relative">
+<!-- Decorative Glow -->
+<div class="absolute inset-0 bg-gradient-to-t from-primary/5 to-transparent rounded-full blur-3xl scale-150"></div>
+<img alt="Delivery Scooter Illustration" class="w-48 h-48 object-contain scooter-anim z-10" data-alt="A highly stylized, minimalist 3D illustration of a modern electric delivery scooter in a vibrant emerald green color. The scooter is set against a clean, soft white studio background with gentle ambient occlusion shadows. The lighting is bright and high-key, reinforcing a premium, Apple-style tech aesthetic. Small kinetic lines suggest smooth motion, and the overall mood is efficient, clean, and optimistic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWhFUfOsCDl5hKSOzsB6dba0nGaPSc5oz89OCeCWnoDghrieIgSfBtwb3TSSmKltbChZ1uHzW1bUoa05skkuhRUbRHeLfzZp5WIFkrOR7JuILwura7s2IbGoIxzg7h1ND0eW6rkbCeV0eBEtJ0CrwMBwFiL3jWdwLgcMbLX4KpZQA9PoDHuy0JZvhPCvmjWJHnSEW68k3eRFbvA8e88tQdhYyZz5p7viS4zRoNdiIsqZnlJo4uP_Fd5H_y3ozYLh0FV2RfKSvqqGvv"/>
+</div>
+</section>
+<!-- Delivery Partner Card -->
+<section class="bg-surface-container-lowest rounded-xl p-md shadow-[0px_4px_20px_rgba(0,0,0,0.04)] border border-border-subtle flex items-center justify-between">
+<div class="flex items-center gap-md">
+<div class="relative">
+<img alt="Delivery Partner" class="w-12 h-12 rounded-full object-cover border-2 border-primary" data-alt="A professional headshot of a friendly delivery partner named Naveen, wearing a clean, branded green uniform. The background is softly blurred with warm evening sunlight, creating a trustworthy and approachable atmosphere. The photography style is high-definition, natural-looking, and maintains a consistent light-mode aesthetic with soft highlights on the skin." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAx-wUgMZ-Qn7uUwzKyEjcJecR5DM8016CZx82hKbFAvTticIv3jM63G2LMic7xCh539akSlgr1NJnvI7o8r3wrje_EPkqxRWTBM54NtavezOCR0pupq4jVtcTUE_POfALCIxkgBu_rWzoFzYC8vby0FMGOndmoqWOW9u0xW2C8L3ZdpWmZyzB_-v7F1nqAz27681xHJUtsCNmFZi5KUipes9EZn5NkPT_65r4WxSHoIJJkOlAi2iU0F-2eQLMBigqHC69V1sFzY4Ya"/>
+<div class="absolute -bottom-1 -right-1 bg-primary text-white p-base rounded-full scale-75">
+<span class="material-symbols-outlined text-[12px]" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<div>
+<p class="text-on-secondary-container font-label-bold text-label-bold">Delivery Partner</p>
+<p class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Naveen Kumar</p>
+</div>
+</div>
+<div class="flex gap-sm">
+<button class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-primary hover:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="call" style="font-variation-settings: 'FILL' 1;">call</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-primary hover:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="chat" style="font-variation-settings: 'FILL' 1;">chat</span>
+</button>
+</div>
+</section>
+<!-- Vertical Timeline Status -->
+<section class="bg-surface-container-lowest rounded-xl p-lg shadow-[0px_4px_20px_rgba(0,0,0,0.04)] border border-border-subtle">
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile mb-lg">Order Status</h3>
+<div class="space-y-0">
+<!-- Placed -->
+<div class="flex gap-lg">
+<div class="flex flex-col items-center">
+<div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[14px]" data-icon="check">check</span>
+</div>
+<div class="w-0.5 h-12 bg-primary"></div>
+</div>
+<div>
+<p class="font-label-bold text-label-bold text-primary">Placed</p>
+<p class="text-label-sm text-on-surface-variant">10:30 AM</p>
+</div>
+</div>
+<!-- Accepted -->
+<div class="flex gap-lg">
+<div class="flex flex-col items-center">
+<div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[14px]" data-icon="check">check</span>
+</div>
+<div class="w-0.5 h-12 bg-primary"></div>
+</div>
+<div>
+<p class="font-label-bold text-label-bold text-primary">Accepted</p>
+<p class="text-label-sm text-on-surface-variant">10:32 AM</p>
+</div>
+</div>
+<!-- Ready -->
+<div class="flex gap-lg">
+<div class="flex flex-col items-center">
+<div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[14px]" data-icon="check">check</span>
+</div>
+<div class="w-0.5 h-12 bg-primary"></div>
+</div>
+<div>
+<p class="font-label-bold text-label-bold text-primary">Ready</p>
+<p class="text-label-sm text-on-surface-variant">10:45 AM</p>
+</div>
+</div>
+<!-- Out for Delivery (Active) -->
+<div class="flex gap-lg">
+<div class="flex flex-col items-center">
+<div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center step-pulse">
+<span class="material-symbols-outlined text-white text-[14px]" data-icon="local_shipping" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+</div>
+<div class="w-0.5 h-12 bg-surface-variant"></div>
+</div>
+<div class="pb-4">
+<p class="font-label-bold text-headline-lg-mobile text-primary">Out for Delivery</p>
+<p class="text-label-sm text-on-secondary-container">Started at 10:50 AM</p>
+<div class="mt-xs text-primary font-label-bold flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]" data-icon="bolt" style="font-variation-settings: 'FILL' 1;">bolt</span>
+                            Super-fast delivery active
+                        </div>
+</div>
+</div>
+<!-- Delivered -->
+<div class="flex gap-lg">
+<div class="flex flex-col items-center">
+<div class="w-6 h-6 rounded-full bg-surface-variant flex items-center justify-center"></div>
+</div>
+<div>
+<p class="font-label-bold text-label-bold text-on-secondary-container opacity-50">Delivered</p>
+<p class="text-label-sm text-on-surface-variant opacity-50">Expected by 11:05 AM</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Order Summary -->
+<section class="bg-surface-container-lowest rounded-xl p-md border border-border-subtle">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-label-bold text-label-bold text-on-surface">Items in this order</h3>
+<span class="text-on-secondary-container text-label-sm">3 Items</span>
+</div>
+<div class="space-y-sm">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-surface flex items-center justify-center overflow-hidden">
+<img alt="Organic Bananas" class="w-full h-full object-cover" data-alt="A macro photograph of fresh, bright yellow organic bananas with vibrant peels, sitting on a minimalist white surface. The lighting is bright and natural, casting soft shadows. The style is clean, editorial food photography with high contrast and saturated colors, consistent with a premium grocery app experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGmJdAZbEZbrj8fiWKCmDPgrMnZ0yAjcmzET55zG5r9zlVo12mGQggKIrwDm3_-LZoGbtd6SPhpbIjoAF3T60T_zd-7ifNS_oZjek3L-7GsiLo4Qz9qDDhKTMwS1HnkCin7YpzGQqShL4NF008pgxoxy0C9Vl0AAc48gYvLsD3bAAZNBKiv77_K1NnHBZthhpcJQ4Q5zOIXr7h5Uzc_wOIFQbLR_ErjoQotbGRA8NobcMtM0IbEaL2lEBkqVo7FQNjZtpOYQeX56J8"/>
+</div>
+<div class="flex-1">
+<p class="font-body-md text-on-surface">Fresh Organic Bananas</p>
+<p class="text-label-sm text-on-surface-variant">1 Dozen</p>
+</div>
+<p class="font-label-bold text-on-surface">₹60</p>
+</div>
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-surface flex items-center justify-center overflow-hidden">
+<img alt="Full Cream Milk" class="w-full h-full object-cover" data-alt="A premium 1-liter milk carton with elegant minimalist design, featuring emerald green accents that match the app brand colors. The carton is shown in a high-end product photography style with a soft white background and professional studio lighting. The focus is sharp, highlighting the premium quality of the dairy product." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwnkOSc3lCUe2Y0R4V6eBu0BMCUSYqyrnHazSKnC4klcFctOKfE3ONzD8pJR4XBybJlFLEqJQfwdxkVTnBKz1tiV7KmizKsJ05a4MWptqB3cMi_Nw7OWZ5XkP5_5pChv6CEpFfJiTZhGMoLanPy10CaF3Bn5OTFDMxnCarp8XJa5ETs5ma2SyaN1M8LJeOGTmkKyI3pbnP7FCYKgJku9YZ-e-W3xB_kmob1jkW1pfROZOxKd4ibHXBt4FsWhjLZTZLeiJAH6AouNkZ"/>
+</div>
+<div class="flex-1">
+<p class="font-body-md text-on-surface">Farm Fresh Milk</p>
+<p class="text-label-sm text-on-surface-variant">1 Liter</p>
+</div>
+<p class="font-label-bold text-on-surface">₹55</p>
+</div>
+</div>
+<div class="mt-md pt-md border-t border-border-subtle flex justify-between items-center">
+<p class="font-label-bold text-on-surface">Total Paid</p>
+<p class="font-headline-lg-mobile text-primary">₹115</p>
+</div>
+</section>
+<!-- Support Link -->
+<div class="text-center py-sm">
+<button class="text-primary font-label-bold text-label-bold inline-flex items-center gap-xs hover:opacity-80 transition-all">
+<span class="material-symbols-outlined text-[18px]" data-icon="help_outline">help_outline</span>
+                Need help? Contact Support
+            </button>
+</div>
+</main>
+<!-- Bottom Navigation Shell -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-lg py-sm pb-safe bg-glass-overlay/80 backdrop-blur-2xl dark:bg-on-background/80 rounded-t-xl shadow-[0px_-4px_20px_rgba(0,0,0,0.04)]">
+<button class="flex flex-col items-center justify-center text-on-secondary-container/60 dark:text-surface-variant hover:bg-surface-container-low/50 rounded-xl transition-all p-xs">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-bold text-label-bold">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim transition-colors duration-300 scale-90 p-xs">
+<span class="material-symbols-outlined" data-icon="receipt_long" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+<span class="font-label-bold text-label-bold">Orders</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-secondary-container/60 dark:text-surface-variant hover:bg-surface-container-low/50 rounded-xl transition-all p-xs">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="font-label-bold text-label-bold">Cart</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-secondary-container/60 dark:text-surface-variant hover:bg-surface-container-low/50 rounded-xl transition-all p-xs">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-bold text-label-bold">Profile</span>
+</button>
+</nav>
+<script>
+        // Simple micro-interaction for the scooter
+        document.addEventListener('DOMContentLoaded', () => {
+            const scooter = document.querySelector('.scooter-anim');
+            if (scooter) {
+                scooter.addEventListener('touchstart', () => {
+                    scooter.style.transform = 'scale(0.9) translateY(-10px)';
+                });
+                scooter.addEventListener('touchend', () => {
+                    scooter.style.transform = 'scale(1) translateY(0px)';
+                });
+            }
+        });
+    </script>
+</body></html>

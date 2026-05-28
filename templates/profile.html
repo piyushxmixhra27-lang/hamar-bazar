@@ -1,0 +1,137 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container-margin py-xs bg-glass-overlay/80 backdrop-blur-2xl dark:bg-on-background/80 shadow-sm transition-all duration-300">
+    <div class="flex items-center gap-xs">
+        <button onclick="window.history.back();" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-container transition-all active:scale-95">
+            <span class="material-symbols-outlined">arrow_back</span>
+        </button>
+        <span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface ml-xs">Edit Profile</span>
+    </div>
+    <h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-primary-fixed-dim">Hamar Bazar</h1>
+    <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/20">
+        <img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWRHOvPkaRVbPfVsfVqeHiiFzuB5uwqZNGs2uCDWi3VWMdWp_2cc97M39Oa7p2QhinyVUESgot-zA-xT958OxN_FoOYdTtnNClnCF5qqpSH3tAlaqY9fgO5WktbV4Cq7VxPzY_nPwASJZzrA3Ke-oHpwUXQyVl-HHVFLoafxridxyWixMrm9xUlUiWwDpJwXFGW3YXHKR96I3PyEEK4x3n5YSXUraYCQ3cVKyZYFOxzdMKRBDs0GBnTP_RkhzD7O5h8EUTeN61IgpW"/>
+    </div>
+</header>
+
+<main class="pt-24 pb-32 px-container-margin max-w-[600px] mx-auto space-y-lg">
+    <!-- Onboarding Alert for New User -->
+    {% if is_new %}
+    <div class="flex items-center gap-sm bg-secondary/10 border border-secondary/20 text-secondary p-md rounded-2xl animate-pulse mb-sm">
+        <span class="material-symbols-outlined">waving_hand</span>
+        <div>
+            <p class="font-label-bold text-label-bold">Welcome to Hamar Bazar!</p>
+            <p class="font-body-sm text-xs">Please enter your name and delivery address to complete your registration.</p>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Success Banner -->
+    {% if success %}
+    <div class="flex items-center gap-sm bg-primary/10 border border-primary/20 text-primary p-md rounded-2xl animate-pulse">
+        <span class="material-symbols-outlined">check_circle</span>
+        <div>
+            <p class="font-label-bold text-label-bold">Profile Updated Successfully!</p>
+            <p class="font-body-sm text-xs">Your changes have been saved to the database.</p>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Avatar & Basic Info Card -->
+    <section class="bg-white rounded-[28px] p-lg shadow-[0px_8px_30px_rgba(0,0,0,0.03)] border border-border-subtle flex flex-col items-center text-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-tr from-primary/5 via-transparent to-transparent -z-10"></div>
+        <div class="relative w-28 h-28 rounded-full overflow-hidden border-4 border-primary-container/30 shadow-lg mb-md group cursor-pointer">
+            <img id="avatarImage" alt="Rahul Avatar" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWRHOvPkaRVbPfVsfVqeHiiFzuB5uwqZNGs2uCDWi3VWMdWp_2cc97M39Oa7p2QhinyVUESgot-zA-xT958OxN_FoOYdTtnNClnCF5qqpSH3tAlaqY9fgO5WktbV4Cq7VxPzY_nPwASJZzrA3Ke-oHpwUXQyVl-HHVFLoafxridxyWixMrm9xUlUiWwDpJwXFGW3YXHKR96I3PyEEK4x3n5YSXUraYCQ3cVKyZYFOxzdMKRBDs0GBnTP_RkhzD7O5h8EUTeN61IgpW"/>
+            <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                <span class="material-symbols-outlined text-white text-3xl">photo_camera</span>
+            </div>
+        </div>
+        <h3 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-background">{% if user.name == 'New Customer' %}New Account{% else %}{{ user.name }}{% endif %}</h3>
+        <p class="font-body-md text-on-surface-variant mb-sm">{{ user.phone }}</p>
+        <span class="bg-primary-container/20 text-on-primary-container px-3 py-1 rounded-full font-label-bold text-xs">Customer Account</span>
+    </section>
+
+    <!-- Profile Edit Form -->
+    <section class="bg-white rounded-[28px] p-lg shadow-[0px_8px_30px_rgba(0,0,0,0.03)] border border-border-subtle">
+        <form action="/profile" method="POST" class="space-y-md">
+            <!-- Full Name -->
+            <div class="space-y-xs">
+                <label class="font-label-bold text-label-bold text-on-surface-variant ml-xs">Full Name</label>
+                <div class="flex items-center bg-surface border border-outline-variant/30 rounded-xl px-md focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-primary transition-all">
+                    <span class="material-symbols-outlined text-outline mr-sm">person</span>
+                    <input name="name" type="text" value="{% if user.name == 'New Customer' %}{% else %}{{ user.name }}{% endif %}" class="w-full bg-transparent border-none focus:ring-0 py-md font-body-md text-on-surface" placeholder="Your Name" required/>
+                </div>
+            </div>
+
+            <!-- Phone Number -->
+            <div class="space-y-xs">
+                <label class="font-label-bold text-label-bold text-on-surface-variant ml-xs">Phone Number</label>
+                <div class="flex items-center bg-surface border border-outline-variant/30 rounded-xl px-md focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-primary transition-all">
+                    <span class="material-symbols-outlined text-outline mr-sm">call</span>
+                    <input name="phone" type="tel" value="{{ user.phone }}" class="w-full bg-transparent border-none focus:ring-0 py-md font-body-md text-on-surface" placeholder="10 Digit Mobile" required readonly/>
+                </div>
+            </div>
+
+            <!-- Default Delivery Address -->
+            <div class="space-y-xs">
+                <label class="font-label-bold text-label-bold text-on-surface-variant ml-xs">Delivery Address</label>
+                <div class="flex items-start bg-surface border border-outline-variant/30 rounded-xl px-md py-xs focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-primary transition-all">
+                    <span class="material-symbols-outlined text-outline mr-sm mt-md">location_on</span>
+                    <textarea name="address" rows="3" class="w-full bg-transparent border-none focus:ring-0 py-md font-body-md text-on-surface resize-none" placeholder="Enter complete home address for delivery" required>{% if user.address == 'Add your delivery address here' %}{% else %}{{ user.address }}{% endif %}</textarea>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="pt-md flex gap-md">
+                <button type="button" onclick="window.history.back();" class="flex-1 py-md border border-outline-variant rounded-xl font-label-bold text-secondary bg-white hover:bg-surface-container-low transition-colors active:scale-98">
+                    Cancel
+                </button>
+                <button type="submit" class="flex-1 py-md bg-primary text-on-primary rounded-xl font-label-bold hover:bg-primary/95 transition-all shadow-md active:scale-98">
+                    Save Changes
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <!-- App Switcher Section -->
+    <section class="bg-surface rounded-2xl p-md border border-border-subtle flex items-center justify-between shadow-sm">
+        <div class="flex items-center gap-sm">
+            <div class="w-12 h-12 rounded-xl bg-primary-container/20 flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-[28px]">logout</span>
+            </div>
+            <div>
+                <p class="font-label-bold text-label-bold">Want to switch accounts?</p>
+                <p class="font-body-sm text-xs text-on-surface-variant">Log out to access another user role.</p>
+            </div>
+        </div>
+        <a href="/logout" class="bg-error/10 hover:bg-error/20 text-error px-4 py-2 rounded-xl font-label-bold text-xs transition-colors">
+            Log Out
+        </a>
+    </section>
+</main>
+
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-lg py-sm pb-safe bg-glass-overlay/80 backdrop-blur-2xl dark:bg-on-background/80 rounded-t-xl shadow-[0px_-4px_20px_rgba(0,0,0,0.04)]">
+    <!-- Home -->
+    <a class="flex flex-col items-center justify-center text-on-secondary-container/60 dark:text-surface-variant hover:bg-surface-container-low/50 rounded-xl transition-all p-1" href="/">
+        <span class="material-symbols-outlined" data-icon="home">home</span>
+        <span class="font-label-bold text-label-bold">Home</span>
+    </a>
+    <!-- Orders -->
+    <a class="flex flex-col items-center justify-center text-on-secondary-container/60 dark:text-surface-variant hover:bg-surface-container-low/50 rounded-xl transition-all p-1" href="/orders">
+        <span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+        <span class="font-label-bold text-label-bold">Orders</span>
+    </a>
+    <!-- Cart -->
+    <a class="relative flex flex-col items-center justify-center text-on-secondary-container/60 dark:text-surface-variant hover:bg-surface-container-low/50 rounded-xl transition-all p-1" href="/cart">
+        <span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+        <span class="font-label-bold text-label-bold">Cart</span>
+    </a>
+    <!-- Profile (Active) -->
+    <a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim transition-colors duration-300 scale-90" href="/profile">
+        <span class="material-symbols-outlined" data-icon="person" style="font-variation-settings: 'FILL' 1;">person</span>
+        <span class="font-label-bold text-label-bold">Profile</span>
+    </a>
+</nav>
+{% endblock %}

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Track Your Order - Hamar Bazar Medical</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#fffbff",
+                        "secondary": "#4b41e1",
+                        "tertiary": "#a53845",
+                        "on-primary-fixed": "#002110",
+                        "on-primary-fixed-variant": "#00522f",
+                        "error": "#ba1a1a",
+                        "outline": "#6d7a6f",
+                        "primary-fixed-dim": "#5cde97",
+                        "surface-dim": "#d5dcd4",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#645efb",
+                        "surface": "#f4fbf3",
+                        "surface-variant": "#dde4dc",
+                        "tertiary-fixed-dim": "#ffb3b6",
+                        "inverse-primary": "#5cde97",
+                        "on-tertiary-fixed": "#40000c",
+                        "surface-container-highest": "#dde4dc",
+                        "primary": "#006d40",
+                        "secondary-fixed": "#e2dfff",
+                        "background": "#f4fbf3",
+                        "inverse-on-surface": "#ecf3ea",
+                        "secondary-fixed-dim": "#c3c0ff",
+                        "on-background": "#161d18",
+                        "on-tertiary-container": "#6f0e21",
+                        "on-surface": "#161d18",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed": "#0f0069",
+                        "tertiary-container": "#f97883",
+                        "primary-container": "#2bb673",
+                        "on-surface-variant": "#3d4a40",
+                        "inverse-surface": "#2b322d",
+                        "on-tertiary-fixed-variant": "#85202f",
+                        "tertiary-fixed": "#ffdada",
+                        "primary-fixed": "#7afbb1",
+                        "surface-tint": "#006d40",
+                        "surface-container": "#e9f0e7",
+                        "surface-bright": "#f4fbf3",
+                        "on-primary-container": "#004024",
+                        "surface-container-low": "#eef6ed",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "outline-variant": "#bccabd",
+                        "on-secondary-fixed-variant": "#3323cc",
+                        "surface-container-high": "#e3eae2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "1rem",
+                        "md": "1.5rem",
+                        "margin-desktop": "48px",
+                        "lg": "2rem",
+                        "xs": "0.5rem",
+                        "unit": "4px",
+                        "xl": "3rem",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "max-width": "1440px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "label-md": ["Inter"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .step-line {
+            width: 2px;
+            height: 100%;
+            position: absolute;
+            left: 11px;
+            top: 24px;
+            background: #bccabd;
+        }
+
+        .step-line.active {
+            background: #006d40;
+        }
+
+        .pulse-effect {
+            animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse-ring {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: .5;
+            }
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background min-h-screen pb-24">
+    <!-- TopAppBar -->
+    <header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md shadow-sm">
+        <div class="flex items-center justify-between px-margin-mobile h-16 w-full max-max-width mx-auto">
+            <div class="flex items-center gap-3">
+                <div
+                    class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container overflow-hidden">
+                    <img alt="User Avatar" class="w-full h-full object-cover"
+                        data-alt="A professional headshot of a friendly person in their late 20s, with a clean and bright corporate look. The lighting is soft and studio-quality against a neutral, high-key white background, echoing a minimalist medical platform's aesthetic. The individual has a gentle smile, conveying trust and accessibility in a healthcare context. High resolution, focused, and modern."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7Q3HjUsT26LwU8OuqagdFBLUP5KU3X63fHw2kQpHLQ4xIomXB1UHSzDOYgfZVfbBMKnVWi_Eyy_CbrXMdhcJGPU7NPRvdUqRqbe9A58Gb7r1WT7Xj81rEQqbzvNOZPTqgEcktltj1pc4YgXUYrh7ZPx8wY6pR6akfqCOHFCbLYCVvwob0ouAU1C4YRKPb9d_JrA2Ip70NJbNn20n9T_SFQWCkzqlvJolnv3hryAIdJMB-PKsX2ocz4sFYeXgcpOWuJe444wsXqx8b" />
+                </div>
+                <h1 class="font-headline-md text-headline-md font-bold text-primary">Hamar Bazar Medical</h1>
+            </div>
+            <div
+                class="flex items-center gap-2 text-on-surface-variant cursor-pointer hover:opacity-80 transition-opacity">
+                <span class="material-symbols-outlined text-[20px]">location_on</span>
+                <span class="font-label-md text-label-md">HSR Layout</span>
+            </div>
+        </div>
+    </header>
+    <main class="pt-20 px-margin-mobile max-w-4xl mx-auto space-y-gutter">
+        <!-- Header Section -->
+        <section class="mt-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+                <h2
+                    class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">
+                    Track Your Medicines</h2>
+                <p class="font-body-md text-body-md text-on-surface-variant">Order #HB-99201 • Today, 2:30 PM</p>
+            </div>
+            <button
+                class="bg-error text-on-error px-6 py-3 rounded-xl font-label-md text-label-md flex items-center gap-2 hover:opacity-90 active:scale-95 transition-all shadow-md w-fit">
+                <span class="material-symbols-outlined">emergency</span>
+                Emergency Help
+            </button>
+        </section>
+        <!-- Bento Grid Layout -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+            <!-- Left Column: Delivery Status & Map -->
+            <div class="md:col-span-7 space-y-gutter">
+                <!-- ETA Card -->
+                <div class="glass-card p-6 rounded-[24px] shadow-sm flex items-center gap-6 overflow-hidden relative">
+                    <div class="bg-primary-container/20 p-4 rounded-2xl">
+                        <span class="material-symbols-outlined text-primary text-[40px] pulse-effect">schedule</span>
+                    </div>
+                    <div>
+                        <p class="font-label-sm text-label-sm uppercase tracking-wider text-primary">Estimated Arrival
+                        </p>
+                        <h3 class="font-display-lg text-display-lg text-primary">12 mins</h3>
+                    </div>
+                    <!-- Abstract Background Pattern -->
+                    <div class="absolute -right-8 -top-8 w-32 h-32 bg-primary/5 rounded-full blur-3xl"></div>
+                </div>
+                <!-- Status Timeline Card -->
+                <div class="bg-surface-container-lowest p-6 rounded-[24px] shadow-sm space-y-6">
+                    <h4 class="font-headline-md text-headline-md">Order Status</h4>
+                    <div class="space-y-0 relative">
+                        <!-- Step 1 -->
+                        <div class="flex gap-4 pb-8 relative">
+                            <div class="step-line active"></div>
+                            <div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center z-10">
+                                <span class="material-symbols-outlined text-[14px] text-on-primary">check</span>
+                            </div>
+                            <div>
+                                <p class="font-label-md text-label-md text-on-surface">Order Placed</p>
+                                <p class="font-body-sm text-body-sm text-on-surface-variant">2:30 PM</p>
+                            </div>
+                        </div>
+                        <!-- Step 2 -->
+                        <div class="flex gap-4 pb-8 relative">
+                            <div class="step-line active"></div>
+                            <div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center z-10">
+                                <span class="material-symbols-outlined text-[14px] text-on-primary">check</span>
+                            </div>
+                            <div>
+                                <p class="font-label-md text-label-md text-on-surface">Prescription Verified</p>
+                                <p class="font-body-sm text-body-sm text-on-surface-variant">2:35 PM</p>
+                            </div>
+                        </div>
+                        <!-- Step 3 -->
+                        <div class="flex gap-4 pb-8 relative">
+                            <div class="step-line active"></div>
+                            <div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center z-10">
+                                <span class="material-symbols-outlined text-[14px] text-on-primary">check</span>
+                            </div>
+                            <div>
+                                <p class="font-label-md text-label-md text-on-surface">Pharmacy Preparing</p>
+                                <p class="font-body-sm text-body-sm text-on-surface-variant">2:45 PM</p>
+                            </div>
+                        </div>
+                        <!-- Step 4 -->
+                        <div class="flex gap-4 relative">
+                            <div
+                                class="w-6 h-6 rounded-full border-2 border-primary bg-surface flex items-center justify-center z-10">
+                                <div class="w-2 h-2 rounded-full bg-primary pulse-effect"></div>
+                            </div>
+                            <div>
+                                <p class="font-label-md text-label-md text-primary">Out for Delivery</p>
+                                <p class="font-body-sm text-body-sm text-on-surface-variant">Started at 2:55 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Right Column: Rider & Items -->
+            <div class="md:col-span-5 space-y-gutter">
+                <!-- Rider Card -->
+                <div class="bg-surface-container-high p-6 rounded-[24px] shadow-sm text-center">
+                    <div class="relative w-24 h-24 mx-auto mb-4">
+                        <img alt="Rider Suresh" class="w-full h-full rounded-3xl object-cover shadow-lg"
+                            data-alt="A friendly delivery professional in his 30s wearing a clean, branded green uniform. He is smiling warmly, standing outdoors in soft daylight. The background is a slightly blurred suburban street. He looks reliable and professional, perfectly suited for a premium medical delivery service. High quality, sharp detail, professional photography."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0PLhaItN-gjv6bRQ-L-Bq8ziZ8PcF-iu-APnQJ-nrZuvQ85CTauTFWJsGHhBjxR5RR60JFHTJMdF4ANhmKLVWFeDmijoQT9DMPUBNqUBUIgSr6FU0pOaEO7wOKVN94_45jJ6QFevFTWM-LsQBRKSdZ0NDNHQu-sIzVechJZpEKRbOVKhudvK3mE6cztO6wkZB3O4v_X09_Pdmms1uOKd9vC1LRI0oWpmeYKcuXTJgOxJx8WMtq0RWbhf_-MplipFHfTiTE2WbJEKc" />
+                        <div
+                            class="absolute -bottom-2 -right-2 bg-primary text-on-primary px-2 py-1 rounded-lg flex items-center gap-1 shadow-md">
+                            <span class="material-symbols-outlined text-[14px]"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="text-[12px] font-bold">4.9</span>
+                        </div>
+                    </div>
+                    <h5 class="font-headline-md text-headline-md text-on-surface mb-1">Suresh Pillai</h5>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant mb-6">Your Delivery Expert</p>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button
+                            class="flex items-center justify-center gap-2 bg-surface-container-lowest text-primary py-3 rounded-xl font-label-md text-label-md hover:bg-primary-container/10 active:scale-95 transition-all">
+                            <span class="material-symbols-outlined text-[20px]">chat_bubble</span>
+                            Chat
+                        </button>
+                        <button
+                            class="flex items-center justify-center gap-2 bg-primary text-on-primary py-3 rounded-xl font-label-md text-label-md hover:opacity-90 active:scale-95 transition-all">
+                            <span class="material-symbols-outlined text-[20px]">call</span>
+                            Call
+                        </button>
+                    </div>
+                </div>
+                <!-- Order Details Card -->
+                <div class="bg-surface-container-lowest p-6 rounded-[24px] shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="font-label-md text-label-md text-on-surface uppercase tracking-wider">Order Details
+                        </h4>
+                        <span class="text-primary font-label-md text-label-md">2 Items</span>
+                    </div>
+                    <div class="space-y-4">
+                        <div
+                            class="flex items-center gap-4 p-3 bg-surface rounded-2xl border border-outline-variant/30">
+                            <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center shadow-sm">
+                                <span class="material-symbols-outlined text-primary">pill</span>
+                            </div>
+                            <div class="flex-1">
+                                <p class="font-label-md text-label-md text-on-surface">Dolopar 650</p>
+                                <p class="font-body-sm text-body-sm text-on-surface-variant">Strip of 15 Tablets</p>
+                            </div>
+                            <span class="font-label-md text-label-md text-on-surface">x2</span>
+                        </div>
+                        <div
+                            class="flex items-center gap-4 p-3 bg-surface rounded-2xl border border-outline-variant/30">
+                            <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center shadow-sm">
+                                <span class="material-symbols-outlined text-primary">health_metrics</span>
+                            </div>
+                            <div class="flex-1">
+                                <p class="font-label-md text-label-md text-on-surface">Revital H</p>
+                                <p class="font-body-sm text-body-sm text-on-surface-variant">Daily Health Supplement</p>
+                            </div>
+                            <span class="font-label-md text-label-md text-on-surface">x1</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Illustration & Map Placeholder -->
+        <section
+            class="grid grid-cols-1 md:grid-cols-2 gap-gutter items-center bg-surface-container-low p-8 rounded-[32px]">
+            <div class="relative aspect-video rounded-2xl overflow-hidden bg-white shadow-inner">
+                <img alt="Delivery Map" class="w-full h-full object-cover opacity-80" data-location="Bangalore"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCn8ZbL5E30Dyelr3LexjpFgHT6ZEn_gRT5pGhkzTiuxlrpWo1y4vDgNz1ZAP5Tuw7BrFnhTlueq7UO0EvZ6szJa75J3eYw9qKFWRvliLrPzM6PmXKPdYi3CHMUZ0FPJzAvxZuyyKjHdzHcIV-T5EAOQnz88cXahx2vamNfwOYnvAcHX7aB9fWy5Z24ImZC0D5hzBcEM8yzBC3ty72-qnesqM55wb9yD38YAkGmO4fCrDcdN4i0Cym_dVacMVA554z_aiooI3bdSn7r" />
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+                    <span class="material-symbols-outlined text-primary text-[48px]"
+                        style="font-variation-settings: 'FILL' 1;">two_wheeler</span>
+                    <div class="w-4 h-4 bg-primary rounded-full pulse-effect mt-[-8px]"></div>
+                </div>
+            </div>
+            <div class="space-y-4 text-center md:text-left">
+                <div class="flex justify-center md:justify-start">
+                    <div
+                        class="w-20 h-20 bg-primary-container rounded-full flex items-center justify-center text-on-primary-container shadow-lg">
+                        <span class="material-symbols-outlined text-[40px]">medical_services</span>
+                    </div>
+                </div>
+                <h3 class="font-headline-md text-headline-md text-on-surface">Safe &amp; Fast Delivery</h3>
+                <p class="font-body-md text-body-md text-on-surface-variant">Our rider is following all safety
+                    protocols. Your medicines are packed in a temperature-controlled medical box for maximum efficacy.
+                </p>
+                <div class="pt-4">
+                    <div class="h-2 w-full bg-surface-variant rounded-full overflow-hidden">
+                        <div class="h-full bg-primary rounded-full transition-all duration-1000" style="width: 75%;">
+                        </div>
+                    </div>
+                    <p class="font-label-sm text-label-sm text-primary mt-2">75% of route completed</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- BottomNavBar -->
+    <nav
+        class="fixed bottom-0 left-0 w-full flex justify-around items-center py-2 px-margin-mobile bg-surface shadow-lg z-50 rounded-t-xl md:max-w-md md:left-1/2 md:-translate-x-1/2">
+        <a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-high transition-colors cursor-pointer rounded-xl"
+            href="/medical">
+            <span class="material-symbols-outlined">home</span>
+            <span class="font-label-sm text-label-sm">Home</span>
+        </a>
+        <a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-4 py-1 cursor-pointer scale-98 active:scale-95 transition-transform duration-200"
+            href="/orders">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">reorder</span>
+            <span class="font-label-sm text-label-sm">Orders</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-high transition-colors cursor-pointer rounded-xl"
+            href="/medical/prescription">
+            <span class="material-symbols-outlined">description</span>
+            <span class="font-label-sm text-label-sm">Prescription</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-high transition-colors cursor-pointer rounded-xl"
+            href="/">
+            <span class="material-symbols-outlined">grid_view</span>
+            <span class="font-label-sm text-label-sm">Main App</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-high transition-colors cursor-pointer rounded-xl"
+            href="/profile">
+            <span class="material-symbols-outlined">person</span>
+            <span class="font-label-sm text-label-sm">Profile</span>
+        </a>
+    </nav>
+    <script>
+        // Micro-interaction for the status timeline
+        document.querySelectorAll('.flex.gap-4.pb-8').forEach(step => {
+            step.addEventListener('mouseenter', () => {
+                step.style.transform = 'translateX(4px)';
+                step.style.transition = 'transform 0.3s ease';
+            });
+            step.addEventListener('mouseleave', () => {
+                step.style.transform = 'translateX(0)';
+            });
+        });
+
+        // Simulating ETA update
+        setInterval(() => {
+            const etaElement = document.querySelector('.font-display-lg');
+            if (etaElement) {
+                let current = parseInt(etaElement.innerText);
+                if (current > 1) {
+                    // Very slow simulation for visual effect
+                    if (Math.random() > 0.95) {
+                        etaElement.innerText = (current - 1) + ' mins';
+                    }
+                }
+            }
+        }, 5000);
+    </script>
+</body>
+
+</html>

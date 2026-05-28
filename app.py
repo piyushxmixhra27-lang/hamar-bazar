@@ -35,9 +35,25 @@ def login():
     if request.method == 'POST':
         role = request.form.get('role')
         if role == 'customer':
-            session['user_id'] = 1
-            session['user_name'] = 'Rahul Sharma'
-            return redirect(url_for('home'))
+            phone = request.form.get('phone')
+            conn = get_db_connection()
+            user = conn.execute('SELECT * FROM users WHERE phone = ?', (phone,)).fetchone()
+            if user:
+                session['user_id'] = user['id']
+                session['user_name'] = user['name']
+                conn.close()
+                return redirect(url_for('home'))
+            else:
+                # Dynamic auto-registration for new customer phone numbers
+                cursor = conn.cursor()
+                cursor.execute('INSERT INTO users (name, phone, address) VALUES (?, ?, ?)',
+                               ('New Customer', phone, 'Add your delivery address here'))
+                conn.commit()
+                new_user_id = cursor.lastrowid
+                session['user_id'] = new_user_id
+                session['user_name'] = 'New Customer'
+                conn.close()
+                return redirect(url_for('profile', is_new='true'))
         elif role == 'vendor':
             shop_id = request.form.get('shop_id', 1)
             session['vendor_shop_id'] = int(shop_id)
@@ -99,6 +115,41 @@ def cart():
     conn.close()
     return render_template('cart.html', shops=shops)
 
+@app.route('/profile', methods=['GET', 'POST'])
+def profile():
+    user_id = session.get('user_id')
+    if not user_id:
+        # Simulator fallback
+        session['user_id'] = 1
+        session['user_name'] = 'Rahul Sharma'
+        user_id = 1
+        
+    is_new = request.args.get('is_new') == 'true'
+    conn = get_db_connection()
+    if request.method == 'POST':
+        name = request.form.get('name')
+        phone = request.form.get('phone')
+        address = request.form.get('address')
+        
+        cursor = conn.cursor()
+        cursor.execute('''
+            UPDATE users 
+            SET name = ?, phone = ?, address = ? 
+            WHERE id = ?
+        ''', (name, phone, address, user_id))
+        conn.commit()
+        
+        # Update session
+        session['user_name'] = name
+        
+        user = conn.execute('SELECT * FROM users WHERE id = ?', (user_id,)).fetchone()
+        conn.close()
+        return render_template('profile.html', user=user, success=True)
+        
+    user = conn.execute('SELECT * FROM users WHERE id = ?', (user_id,)).fetchone()
+    conn.close()
+    return render_template('profile.html', user=user, is_new=is_new)
+
 @app.route('/orders')
 def orders():
     conn = get_db_connection()
@@ -125,6 +176,24 @@ def orders():
         })
     conn.close()
     return render_template('orders.html', orders=orders_data)
+
+# ----------------- MEDICAL ROUTES -----------------
+
+@app.route('/medical')
+def medical_home():
+    return render_template('medical_home.html')
+
+@app.route('/medical/prescription')
+def medical_prescription():
+    return render_template('upload_prescription.html')
+
+@app.route('/medical/medicines')
+def medical_medicines():
+    return render_template('medicines.html')
+
+@app.route('/medical/track')
+def medical_track():
+    return render_template('track_medical_order.html')
 
 # ----------------- VENDOR ROUTES -----------------
 

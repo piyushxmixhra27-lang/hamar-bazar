@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Cart &amp; Checkout - Hamar Bazar</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "glass-overlay": "rgba(255, 255, 255, 0.7)",
+                        "surface-dim": "#dadada",
+                        "surface-variant": "#e2e2e2",
+                        "surface": "#f9f9f9",
+                        "on-background": "#1a1c1c",
+                        "secondary": "#555f6f",
+                        "outline-variant": "#becaba",
+                        "on-secondary-container": "#596373",
+                        "on-surface": "#1a1c1c",
+                        "on-secondary-fixed-variant": "#3d4756",
+                        "tertiary-fixed": "#ffd9e2",
+                        "surface-tint": "#006e22",
+                        "error": "#ba1a1a",
+                        "on-surface-variant": "#3f4a3d",
+                        "surface-container-low": "#f3f3f3",
+                        "on-primary-fixed": "#002105",
+                        "primary-fixed-dim": "#7cdb7f",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "text-muted": "#6B7280",
+                        "on-primary": "#ffffff",
+                        "surface-container-high": "#e8e8e8",
+                        "surface-bright": "#f9f9f9",
+                        "outline": "#6f7a6c",
+                        "inverse-surface": "#2f3131",
+                        "tertiary": "#a23762",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#3e001d",
+                        "secondary-container": "#d6e0f3",
+                        "inverse-primary": "#7cdb7f",
+                        "primary": "#006e22",
+                        "on-tertiary-fixed-variant": "#831e4a",
+                        "on-error-container": "#93000a",
+                        "error-container": "#ffdad6",
+                        "background": "#f9f9f9",
+                        "on-secondary-fixed": "#121c2a",
+                        "primary-container": "#5dbb63",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb1c8",
+                        "tertiary-container": "#fc7fab",
+                        "surface-container-highest": "#e2e2e2",
+                        "primary-fixed": "#98f899",
+                        "inverse-on-surface": "#f1f1f1",
+                        "secondary-fixed": "#d9e3f6",
+                        "card-bg": "#FFFFFF",
+                        "on-primary-fixed-variant": "#005317",
+                        "on-tertiary-container": "#75123f",
+                        "surface-container": "#eeeeee",
+                        "on-primary-container": "#004713",
+                        "border-subtle": "#E5E7EB",
+                        "secondary-fixed-dim": "#bdc7d9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "md": "16px",
+                        "sm": "12px",
+                        "xs": "8px",
+                        "base": "4px",
+                        "xl": "32px",
+                        "container-margin": "20px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Poppins"],
+                        "label-sm": ["Poppins"],
+                        "label-bold": ["Poppins"],
+                        "headline-lg-mobile": ["Poppins"],
+                        "body-md": ["Poppins"],
+                        "body-lg": ["Poppins"],
+                        "headline-lg": ["Poppins"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "label-sm": ["11px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "label-bold": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["20px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Poppins', sans-serif; background-color: #f9f9f9; -webkit-tap-highlight-color: transparent; }
+        .glass-header { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+        .item-card { transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+        .item-card:active { transform: scale(0.98); }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .qty-btn:active { transform: scale(0.9); transition: transform 0.1s; }
+        .scroll-hide::-webkit-scrollbar { display: none; }
+        .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface">
+<!-- Top App Bar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container-margin py-xs bg-glass-overlay/80 backdrop-blur-2xl dark:bg-on-background/80 shadow-sm">
+<div class="flex items-center gap-xs">
+<button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-primary-fixed-dim">Cart</h1>
+</div>
+<div class="flex items-center">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center overflow-hidden border border-outline-variant">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A clean, professional headshot of a friendly man with a slight smile, set against a soft, neutral studio background. The lighting is bright and airy, following a modern Apple-style aesthetic with high-key illumination and high contrast in features. The overall mood is approachable and trustworthy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBp4Ivqrf9IjTM6GF58p1mPGGm0AhD3h777r-W1wL41fM9ivHYJrDbTq43vUEe7ASTFlPTmA2_vsQU26AU0oHQJpPLf8SKXHK_Ead5WwKn2yf-BLDsXFtcXbaCy8GBiBREHobHKTfr8lONlVOKbPh-ZA5EqRJDANYAwEqFDHEIZxOGgqLlK2RM8zbs5HGDWrIRHLKYwesBfJWrbS8RKXpblQ7iyoTUUbvRDFaRW6yDi-roQSudq7USzjN4NHQ6E9xtQ_ALSh_mp_QSX"/>
+</div>
+</div>
+</header>
+<main class="pt-[72px] pb-[180px] px-container-margin space-y-lg">
+<!-- Delivery Address Card -->
+<section>
+<h2 class="font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider mb-sm">Delivery Address</h2>
+<div class="bg-card-bg rounded-xl p-md shadow-[0px_4px_20px_rgba(0,0,0,0.04)] flex items-start gap-md border border-border-subtle">
+<div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">home</span>
+</div>
+<div class="flex-1">
+<p class="font-label-bold text-body-lg text-on-surface">Delivery to Home</p>
+<p class="font-body-md text-body-md text-text-muted mt-base">Sector 4, HSR Layout, Bengaluru, 560102</p>
+</div>
+<button class="text-primary font-label-bold text-label-bold">CHANGE</button>
+</div>
+</section>
+<!-- Cart Items List -->
+<section class="space-y-sm">
+<h2 class="font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider mb-sm">Items in Cart (3)</h2>
+<!-- Item 1 -->
+<div class="bg-card-bg rounded-xl p-md shadow-[0px_4px_20px_rgba(0,0,0,0.04)] border border-border-subtle flex gap-md item-card">
+<div class="w-20 h-20 rounded-lg bg-surface-container overflow-hidden shrink-0">
+<img alt="Fresh Avocados" class="w-full h-full object-cover" data-alt="A macro shot of two perfectly ripe, halved avocados with their stones intact, resting on a clean white marble surface. The lighting is soft and natural, emphasizing the creamy green texture of the fruit. The aesthetic is clean and premium, with vibrant greens against a bright, minimalist background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFiwUBnyvJ1VRn-Su8mbacI2NTfjoAPRrIiThgGFU3H5Q996jyEs_ZSSIRwOIus6I0bqC2oYDnz4vQwtOVk1PdpbGeR-AqlPKQDl7PQl_-VS_SQyilw-1mr4TUNTwQqliP07OXw0ia998F6qNA86GPWEmJtK3mDw_rwilAoSpGc2UZoiSQeLaD3jiSQJnn-L-hOHV9xUk2LaTX30lnuywSm6eG3R46lN7Nx0EdKnQnRTRJzLVVBPI5C062u4Awkh2iBi7ZEfM2XmDa"/>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<h3 class="font-label-bold text-body-lg text-on-surface">Fresh Hass Avocado</h3>
+<p class="font-body-md text-label-sm text-text-muted">Pack of 2 (approx 400g)</p>
+</div>
+<div class="flex justify-between items-end">
+<span class="font-headline-lg-mobile text-primary">₹249</span>
+<div class="flex items-center gap-sm bg-surface-container-low rounded-full p-1 border border-border-subtle">
+<button class="qty-btn w-7 h-7 rounded-full bg-white flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="font-label-bold text-body-md min-w-[12px] text-center">1</span>
+<button class="qty-btn w-7 h-7 rounded-full bg-white flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="bg-card-bg rounded-xl p-md shadow-[0px_4px_20px_rgba(0,0,0,0.04)] border border-border-subtle flex gap-md item-card">
+<div class="w-20 h-20 rounded-lg bg-surface-container overflow-hidden shrink-0">
+<img alt="Whole Milk" class="w-full h-full object-cover" data-alt="A premium glass bottle of fresh whole milk with condensation droplets on its surface, placed against a bright, soft-focus kitchen background. The lighting is high-key and airy, creating a fresh and wholesome feel. The color palette is dominated by clean whites and subtle cool tones, reflecting a high-end dairy product." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHQ4eVKcw274WCjuX7TzfHPvtZApZoD4BrNX96wUgZFo24DK4GMXKxkcIrhMCrDkTfTtdGLj3wT0DuxoAxYOLUepikIy2i0FUS3GBzwwwqZzKa-yZiy5vmxpwo9v0PWGaFxM2uT6A6zgyLJQisZaX7VKBbAWVYqviMQFDZ4nCXFiCz-t4DAoGbiKojCZs-EHXUdEOm4ifJ49DBZYr_1OI669JIpfcljDurlnEM3Gp8kQaZKyl9gZZ2gHdMVyCvCsNdbVHa_4_W6sME"/>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<h3 class="font-label-bold text-body-lg text-on-surface">Organic Whole Milk</h3>
+<p class="font-body-md text-label-sm text-text-muted">1 Litre Glass Bottle</p>
+</div>
+<div class="flex justify-between items-end">
+<span class="font-headline-lg-mobile text-primary">₹85</span>
+<div class="flex items-center gap-sm bg-surface-container-low rounded-full p-1 border border-border-subtle">
+<button class="qty-btn w-7 h-7 rounded-full bg-white flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="font-label-bold text-body-md min-w-[12px] text-center">2</span>
+<button class="qty-btn w-7 h-7 rounded-full bg-white flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="bg-card-bg rounded-xl p-md shadow-[0px_4px_20px_rgba(0,0,0,0.04)] border border-border-subtle flex gap-md item-card">
+<div class="w-20 h-20 rounded-lg bg-surface-container overflow-hidden shrink-0">
+<img alt="Thai Basil" class="w-full h-full object-cover" data-alt="A bundle of vibrant, fresh Thai basil leaves with purple stems, tied with a simple twine. The leaves are crisp and glistening with light mist. Photographed from a top-down angle on a light wooden background. The lighting is diffused and modern, emphasizing the natural green and purple colors for a fresh market feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjfa521xpzar8PiEZkDL3cVUeYFicYqdAaFE9478F-B5dz1GAV8f_NXIa9FrVsWg9DdXaZrgtPOvqgKlUweETO4brhCwcucE9yllqh25r_b0-a4dOiDTk149e47yg1MbgZXTJbYfM6BgYzfbWuMr5I0VTTecIKqFmrjLTFMWwOLoN-5XYWO-ic8VeHomjhTHCq51bf2MgtXiFW41NgtNvzNbkgkX3M7gqxRN8No0CwgmGu3E9ljW1Hb4pvt_OHym3M4Gh6NxMQR9qV"/>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<h3 class="font-label-bold text-body-lg text-on-surface">Fresh Thai Basil</h3>
+<p class="font-body-md text-label-sm text-text-muted">50g Fresh Bundle</p>
+</div>
+<div class="flex justify-between items-end">
+<span class="font-headline-lg-mobile text-primary">₹40</span>
+<div class="flex items-center gap-sm bg-surface-container-low rounded-full p-1 border border-border-subtle">
+<button class="qty-btn w-7 h-7 rounded-full bg-white flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="font-label-bold text-body-md min-w-[12px] text-center">1</span>
+<button class="qty-btn w-7 h-7 rounded-full bg-white flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Payment Method -->
+<section>
+<h2 class="font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider mb-sm">Payment Method</h2>
+<div class="space-y-sm">
+<!-- Online Payment Option -->
+<label class="block relative cursor-pointer">
+<input checked="" class="peer absolute opacity-0" name="payment" type="radio"/>
+<div class="flex items-center justify-between p-md bg-card-bg border border-border-subtle rounded-xl peer-checked:border-primary peer-checked:bg-primary/5 transition-all shadow-[0px_4px_20px_rgba(0,0,0,0.04)]">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary">credit_card</span>
+<span class="font-body-lg text-on-surface">Online Payment (UPI/Card)</span>
+</div>
+<div class="w-5 h-5 border-2 border-outline rounded-full flex items-center justify-center peer-checked:border-primary">
+<div class="w-2.5 h-2.5 bg-primary rounded-full opacity-0 peer-checked:opacity-100"></div>
+</div>
+</div>
+</label>
+<!-- Cash on Delivery Option -->
+<label class="block relative cursor-pointer">
+<input class="peer absolute opacity-0" name="payment" type="radio"/>
+<div class="flex items-center justify-between p-md bg-card-bg border border-border-subtle rounded-xl peer-checked:border-primary peer-checked:bg-primary/5 transition-all shadow-[0px_4px_20px_rgba(0,0,0,0.04)]">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary">payments</span>
+<span class="font-body-lg text-on-surface">Cash on Delivery</span>
+</div>
+<div class="w-5 h-5 border-2 border-outline rounded-full flex items-center justify-center peer-checked:border-primary">
+<div class="w-2.5 h-2.5 bg-primary rounded-full opacity-0 peer-checked:opacity-100"></div>
+</div>
+</div>
+</label>
+</div>
+</section>
+<!-- Order Bill Summary -->
+<section class="bg-card-bg rounded-xl p-md border border-border-subtle shadow-[0px_4px_20px_rgba(0,0,0,0.04)]">
+<h2 class="font-label-bold text-label-bold text-on-surface mb-md">Order Bill</h2>
+<div class="space-y-sm">
+<div class="flex justify-between font-body-md text-on-surface-variant">
+<span>Subtotal</span>
+<span>₹459</span>
+</div>
+<div class="flex justify-between font-body-md text-on-surface-variant">
+<span>Delivery Fee</span>
+<span class="text-primary">FREE</span>
+</div>
+<div class="flex justify-between font-body-md text-on-surface-variant pb-sm border-b border-surface-variant">
+<span>Platform Fee</span>
+<span>₹2</span>
+</div>
+<div class="flex justify-between pt-xs">
+<span class="font-headline-lg-mobile text-on-surface">Total</span>
+<span class="font-headline-lg-mobile text-on-surface">₹461</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Action Bar -->
+<div class="fixed bottom-0 left-0 w-full z-50 bg-glass-overlay/80 backdrop-blur-2xl px-lg py-sm pb-safe shadow-[0px_-4px_20px_rgba(0,0,0,0.04)] rounded-t-xl border-t border-border-subtle/50">
+<div class="flex items-center justify-between mb-sm">
+<div>
+<p class="font-label-bold text-label-sm text-text-muted">TOTAL AMOUNT</p>
+<p class="font-headline-lg text-on-surface">₹461</p>
+</div>
+<div class="text-right">
+<p class="font-label-bold text-label-sm text-primary">HSR LAYOUT</p>
+<p class="font-body-md text-label-sm text-text-muted">Estimated: 15-20 mins</p>
+</div>
+</div>
+<button class="w-full bg-primary text-white font-headline-lg-mobile py-md rounded-full shadow-[0px_10px_30px_rgba(0,110,34,0.25)] active:scale-95 transition-all duration-200" id="place-order-btn">
+            Place Order
+        </button>
+</div>
+<!-- Bottom Navigation (Hidden on Checkout but defined for logic) -->
+<nav class="hidden fixed bottom-0 left-0 w-full z-50 bg-glass-overlay/80 backdrop-blur-2xl dark:bg-on-background/80 px-lg py-sm pb-safe shadow-[0px_-4px_20px_rgba(0,0,0,0.04)] rounded-t-xl justify-around items-center">
+<div class="flex flex-col items-center justify-center text-on-secondary-container/60 dark:text-surface-variant transition-colors duration-300">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-bold text-label-bold">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-secondary-container/60 dark:text-surface-variant transition-colors duration-300">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-label-bold text-label-bold">Orders</span>
+</div>
+<div class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim transition-colors duration-300">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shopping_cart</span>
+<span class="font-label-bold text-label-bold">Cart</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-secondary-container/60 dark:text-surface-variant transition-colors duration-300">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-bold text-label-bold">Profile</span>
+</div>
+</nav>
+<script>
+        // Micro-interaction for Place Order
+        document.getElementById('place-order-btn').addEventListener('click', function() {
+            this.innerHTML = '<span class="flex items-center justify-center gap-sm"><svg class="animate-spin h-6 w-6 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Confirming Order...</span>';
+            this.classList.add('opacity-90');
+            this.disabled = true;
+            
+            setTimeout(() => {
+                alert('Order Placed Successfully! Your Hamar Bazar delivery is on its way.');
+                window.location.reload();
+            }, 2000);
+        });
+
+        // Quantity controls basic interaction
+        document.querySelectorAll('.qty-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const isAdd = this.querySelector('span').textContent === 'add';
+                const span = this.parentElement.querySelector('span:not(.material-symbols-outlined)');
+                let val = parseInt(span.textContent);
+                if(isAdd) val++;
+                else if(val > 0) val--;
+                span.textContent = val;
+            });
+        });
+    </script>
+</body></html>
